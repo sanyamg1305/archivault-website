@@ -1177,8 +1177,56 @@ function updateProgress(step) {
   }
 }
 
-function submitForm() {
-  goToStep(0);
+async function submitForm() {
+  // Collect all answers
+  const val = id => (document.getElementById(id) || {}).value || '';
+  const radio = name => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; };
+  const checks = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(e => e.value).join(', ');
+  const rankOrder = () => Array.from(document.querySelectorAll('#rank-list .rank-item')).map(el => el.querySelector('.rank-text').textContent.trim()).join(' > ');
+
+  const data = {
+    'Studio Name': val('studio-name'),
+    'Role': radio('role') === 'Other' ? (document.querySelector('#other-role input') || {}).value || 'Other' : radio('role'),
+    'Team Size': radio('team-size'),
+    'Active Projects': radio('volume'),
+    'Project Types': checks('project-types'),
+    'City': val('city'),
+    'Current Comms Tools': checks('comms'),
+    'Pain Points': checks('pain'),
+    'Approval Method': radio('approval-method'),
+    'Sign-off Process': radio('signoff'),
+    'White Labelling': radio('wl'),
+    'WL Requirements': checks('wl-need'),
+    'Brand Style Guide': radio('style-guide'),
+    'Add-ons Selected': checks('addon'),
+    'Custom Request': val('freetext-request'),
+    'Priority Ranking': rankOrder(),
+    'Go-live Timeline': radio('golive'),
+    'Onboarding Call': radio('callpref'),
+  };
+
+  // Show loading state
+  const btn = document.querySelector('#step-6 .btn-primary.large');
+  const origText = btn.textContent;
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/xjgqpnal', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      goToStep(0);
+    } else {
+      throw new Error('Server error');
+    }
+  } catch (e) {
+    btn.textContent = origText;
+    btn.disabled = false;
+    alert('Something went wrong. Please try again or email us at hello@archivault.in');
+  }
 }
 
 // ── CONDITIONAL SHOW/HIDE ────────────────────────────
