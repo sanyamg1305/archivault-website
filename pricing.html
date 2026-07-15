@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing | Archivault - Simple, Per-Firm Pricing</title>
+<meta name="description" content="Simple, transparent, per-firm pricing for Archivault. No per-seat fees, no per-project charges. Starter plan at ₹7,999/month and Enterprise plan at ₹14,999/month.">
+<meta name="keywords" content="archivault pricing, architect client portal pricing, design firm software cost, architect tool pricing india, interior designer crm price">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://archivault.in/pricing">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archivault.in/pricing">
+<meta property="og:title" content="Pricing | Archivault">
+<meta property="og:description" content="Simple, transparent, per-firm pricing. Choose the plan that fits your firm's size. Both plans include all core features.">
+<meta property="og:image" content="https://archivault.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pricing | Archivault">
+<meta name="twitter:description" content="Simple, transparent, per-firm pricing. No hidden fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink: #0F0F10;--ink2:#1E2D45;--muted:#6B7A96;--dim:#D8DEE9;--bg:#FAFAF8;--white:#FFFFFF;--blue: #2F5BFF;--blue-d: #1E4AE6;--blue-l: #ECF0FF;--green:#15803D;--green-l:#F0FDF4;--serif:'DM Serif Display',Georgia,serif;--sans:'Google Sans', 'Google Sans Variable', system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,248,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--dim)}
+.nav-logo{font-family:var(--serif);font-size:20px;letter-spacing:0.04em;color:var(--ink);text-decoration:none}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{font-size:13px;font-weight:500;color:var(--ink2);text-decoration:none;padding:6px 14px;border-radius:6px;transition:color 0.15s,background 0.15s}
+.nav-link:hover{color:var(--blue);background:var(--blue-l)}
+.nav-cta{font-size:13px;font-weight:500;padding:8px 20px;background:var(--blue);color:#fff;border:none;border-radius:6px;cursor:pointer;text-decoration:none;transition:background 0.15s}
+.nav-cta:hover{background:var(--blue-d)}
+
+/* HERO */
+.hero{padding:140px 48px 60px;max-width:1100px;margin:0 auto;text-align:center}
+.kicker{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,5vw,58px);line-height:1.1;margin-bottom:20px}
+.hero p{font-size:18px;color:var(--muted);font-weight:300;max-width:600px;margin:0 auto 20px;line-height:1.65}
+
+/* PRICING */
+.pricing-section { max-width: 1000px; margin: 0 auto; padding: 0 48px 100px; }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; margin-bottom: 60px; }
+.pricing-card { background: var(--white); border: 1px solid var(--dim); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+.pricing-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(15, 15, 16, 0.04); }
+.pricing-card.featured { border-color: var(--blue); }
+.pricing-card.featured::after {
+  content: 'Most Popular';
+  position: absolute; top: -12px; right: 24px;
+  background: var(--blue); color: #fff;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 4px 12px; border-radius: 20px;
+}
+.pricing-badge { display: inline-block; background: var(--blue-l); color: var(--blue); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; align-self: flex-start; }
+.pricing-card.featured .pricing-badge { background: var(--blue); color: #fff; }
+.pricing-name { font-family: var(--serif); font-size: 28px; color: var(--ink); margin-bottom: 8px; }
+.pricing-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; font-weight: 300; min-height: 42px; }
+.pricing-price-container { display: flex; align-items: baseline; margin-bottom: 4px; }
+.pricing-currency { font-family: var(--serif); font-size: 24px; color: var(--ink); font-weight: 500; margin-right: 2px; }
+.pricing-price { font-family: var(--serif); font-size: 48px; color: var(--ink); line-height: 1; font-weight: 500; }
+.pricing-freq { font-size: 14px; color: var(--muted); margin-left: 6px; }
+.pricing-gst { font-size: 12px; color: var(--muted); margin-bottom: 28px; font-weight: 300; }
+.btn-pricing { display: block; width: 100%; padding: 14px; border-radius: 8px; font-weight: 500; font-size: 14.5px; text-decoration: none; text-align: center; margin-bottom: 32px; transition: background 0.15s; }
+.btn-pricing.primary { background: var(--blue); color: #fff; }
+.btn-pricing.primary:hover { background: var(--blue-d); }
+.btn-pricing.secondary { background: var(--white); color: var(--blue); border: 1px solid var(--blue); }
+.btn-pricing.secondary:hover { background: var(--blue-l); }
+.pricing-features-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); margin-bottom: 16px; }
+.pricing-features { list-style: none; padding: 0; margin-top: auto; }
+.pricing-features li { font-size: 14px; color: var(--ink2); padding: 10px 0; border-bottom: 1px solid var(--dim); display: flex; align-items: flex-start; gap: 12px; line-height: 1.4; }
+.pricing-features li:last-child { border-bottom: none; }
+.pricing-features li::before { content: '✓'; color: var(--green); font-weight: 600; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+/* FAQ */
+.faq-section { max-width: 800px; margin: 0 auto 120px; padding: 0 48px; }
+.faq-title { font-family: var(--serif); font-size: 32px; text-align: center; margin-bottom: 48px; }
+.faq-grid { display: flex; flex-direction: column; gap: 24px; }
+.faq-item { background: var(--white); border: 1px solid var(--dim); border-radius: 12px; padding: 24px 32px; }
+.faq-q { font-family: var(--serif); font-size: 18px; color: var(--ink); margin-bottom: 8px; font-weight: 500; }
+.faq-a { font-size: 14.5px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+/* FOOTER & MEDIA */
+footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+.footer-logo{font-family:var(--serif);font-size:15px;color:var(--ink)}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-link{display:none}
+  .nav-cta{padding:8px 14px;font-size:12px}
+  .hero{padding:100px 20px 40px}
+  .hero h1{font-size:32px}
+  .hero p{font-size:16px}
+  .pricing-section{padding:0 20px 64px}
+  .pricing-grid{grid-template-columns:1fr;gap:24px}
+  .pricing-card{padding:28px}
+  .faq-section{padding:0 20px 64px}
+  .faq-title{font-size:26px;margin-bottom:32px}
+  .faq-item{padding:18px 24px}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:24px 20px}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo"><img src="/logo.svg" alt="Archivault Logo" style="height:24px;margin-right:8px;vertical-align:middle;position:relative;top:-1px;">Archi<span>vault</span><sup style="font-size:9px;font-family:var(--sans);vertical-align:super;letter-spacing:0">™</sup></a>
+  <div class="nav-links">
+    <a href="/#pain" class="nav-link">How it works</a>
+    <a href="/features" class="nav-link">Features</a>
+    <a href="/pricing" class="nav-link" style="color:var(--blue)">Pricing</a>
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/contact" class="nav-link">Contact</a>
+    <a href="/onboarding" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Pricing Plans</p>
+  <h1>Simple, flat pricing for your firm.</h1>
+  <p>No per-seat fees. No per-project charges. Unlimited projects and portals. Choose the plan that matches your studio's size.</p>
+</div>
+
+<div class="pricing-section">
+  <div class="pricing-grid">
+    <!-- STARTER PLAN -->
+    <div class="pricing-card">
+      <div class="pricing-badge">Starter Plan</div>
+      <div class="pricing-name">Starter</div>
+      <p class="pricing-desc">Perfect for boutique architecture and interior design studios scaling up their client experience.</p>
+      <div class="pricing-price-container">
+        <span class="pricing-currency">₹</span>
+        <span class="pricing-price">7,999</span>
+        <span class="pricing-freq">/ month</span>
+      </div>
+      <div class="pricing-gst">+ 18% GST</div>
+      <a href="/onboarding" id="starter-cta" class="btn-pricing secondary">Start onboarding →</a>
+      
+      <div class="pricing-features-title">What's included:</div>
+      <ul class="pricing-features">
+        <li><strong>Up to 40 active users</strong> (clients + team)</li>
+        <li>Unlimited active projects & portals</li>
+        <li>Site progress logs & photo sharing</li>
+        <li>Timestamped client approvals</li>
+        <li>Real-time budget & cost tracking</li>
+        <li>Standard document storage</li>
+        <li>Standard email & chat support</li>
+      </ul>
+    </div>
+
+    <!-- ENTERPRISE PLAN -->
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Enterprise Plan</div>
+      <div class="pricing-name">Enterprise</div>
+      <p class="pricing-desc">For established firms requiring advanced custom branding, custom fields, and larger user capacity.</p>
+      <div class="pricing-price-container">
+        <span class="pricing-currency">₹</span>
+        <span class="pricing-price">14,999</span>
+        <span class="pricing-freq">/ month</span>
+      </div>
+      <div class="pricing-gst">+ 18% GST</div>
+      <a href="https://calendar.app.google/YYfKLqwQS4JDQmht6" id="enterprise-cta" class="btn-pricing primary" target="_blank" rel="noopener">Book a demo →</a>
+      
+      <div class="pricing-features-title">Everything in Starter, plus:</div>
+      <ul class="pricing-features">
+        <li><strong>40+ active users</strong> (unlimited clients + team)</li>
+        <li><strong>Custom white-labeling</strong> (your domain & brand)</li>
+        <li>Dedicated Account Manager</li>
+        <li>Custom Material Selection workflows</li>
+        <li>Advanced roles & access permissions</li>
+        <li>Priority 24-hour setup & onboarding</li>
+        <li>Custom SLA & contract options</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="faq-section">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h3 class="faq-q">What counts as an active user?</h3>
+      <p class="faq-a">An active user is any team member or client who has an active account on your client portal. Archived projects or past clients do not count toward your active user limit.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can we upgrade from Starter to Enterprise?</h3>
+      <p class="faq-a">Yes! As your firm grows and your active client base exceeds 40 active users, you can upgrade to Enterprise at any time to unlock unlimited users and custom white-labeling.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Is there a contract or setup fee?</h3>
+      <p class="faq-a">No, all plans are month-to-month and you can cancel anytime. There are no setup fees, and we assist you with onboarding your first project completely free of charge.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What is white-labeling?</h3>
+      <p class="faq-a">With white-labeling on the Enterprise plan, your clients access their portal via your own custom subdomain (e.g., <em>portal.yourstudio.com</em>) with your logo, colors, and layout, keeping your brand front and center.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>
+    <span class="footer-logo"><img src="/logo.svg" alt="Archivault Logo" style="height:20px;margin-right:6px;vertical-align:middle;position:relative;top:-1px;">Archivault™</span>
+    <span style="display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:300">A brand by Aashiyana Build Pro Mart</span>
+  </span>
+  <span>Built for architecture &amp; interior design firms in India</span>
+  <span style="display:flex;gap:20px">
+    <a href="/pricing" style="color:var(--muted);text-decoration:none;font-size:12.5px">Pricing</a>
+    <a href="/blog/" style="color:var(--muted);text-decoration:none;font-size:12.5px">Blog</a>
+    <a href="/contact" style="color:var(--muted);text-decoration:none;font-size:12.5px">Contact</a>
+    <a href="/privacy" style="color:var(--muted);text-decoration:none;font-size:12.5px">Privacy</a>
+    <a href="/terms" style="color:var(--muted);text-decoration:none;font-size:12.5px">Terms</a>
+  </span>
+</footer>
+</body>
+</html>
