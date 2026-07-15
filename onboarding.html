@@ -7,14 +7,20 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#0B1220;--ink2:#1E2D45;--muted:#6B7A96;--dim:#D8DEE9;--bg:#FAFAF8;
-  --white:#FFFFFF;--blue:#1B4FD8;--blue-d:#1340B0;--blue-l:#EBF0FC;--blue-ll:#F0F4FE;
+  --ink: #0F0F10;--ink2:#1E2D45;--muted:#6B7A96;--dim:#D8DEE9;--bg:#FAFAF8;
+  --white:#FFFFFF;--blue: #2F5BFF;--blue-d: #1E4AE6;--blue-l: #ECF0FF;--blue-ll:#F0F4FE;
   --green:#16A34A;--green-l:#F0FDF4;--amber:#D97706;--amber-l:#FFFBEB;
-  --serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+  --serif:'DM Serif Display',Georgia,serif;--sans:'Google Sans', 'Google Sans Variable', system-ui,sans-serif;
   --shadow-sm:0 1px 4px rgba(11,18,32,0.06);
   --shadow:0 4px 20px rgba(11,18,32,0.08);
   --shadow-lg:0 12px 48px rgba(11,18,32,0.12);
@@ -265,13 +271,14 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
   .confirm-step{flex-direction:column;gap:10px}
 }
 </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 <div class="shell">
 
 <!-- TOP BAR -->
 <header class="topbar">
-  <a href="/" class="topbar-logo">Archi<span>vault</span><sup style="font-size:9px;font-family:var(--sans);vertical-align:super;letter-spacing:0">™</sup></a>
+  <a href="/" class="topbar-logo"><img src="/logo.svg" alt="Archivault Logo" style="height:24px;margin-right:8px;vertical-align:middle;position:relative;top:-1px;">Archi<span>vault</span><sup style="font-size:9px;font-family:var(--sans);vertical-align:super;letter-spacing:0">™</sup></a>
   <div class="topbar-right">
     <span class="topbar-step-label" id="topbar-label">Step <strong>1</strong> of 6</span>
     <a href="/" class="topbar-exit">Exit setup</a>
