@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivault Help Center &amp; User Manuals</title>
+<meta name="description" content="Complete documentation and user manuals for Archivault. Learn how to configure and use the Admin Portal, Team Portal, Vendor Portal, and Trades execution workflow.">
+<meta name="keywords" content="archivault manual, archivault documentation, architect client portal guide, vendor portal manual, trades portal manual, site log guide">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://archivault.in/manual">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archivault.in/manual">
+<meta property="og:title" content="Archivault User Manuals &amp; Documentation">
+<meta property="og:description" content="Step-by-step instructions for Admins, Team Members, Vendors, and Trades to run projects efficiently on Archivault.">
+<meta property="og:image" content="https://archivault.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Archivault User Manuals &amp; Documentation">
+<meta name="twitter:description" content="Complete documentation for the Archivault project execution OS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink: #0F0F10;
+  --ink2: #1E2D45;
+  --muted: #6B7A96;
+  --dim: #D8DEE9;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --blue: #2F5BFF;
+  --blue-d: #1E4AE6;
+  --blue-l: #ECF0FF;
+  --green: #15803D;
+  --green-l: #F0FDF4;
+  --red: #D93636;
+  --red-l: #FEF2F2;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Google Sans', 'Google Sans Variable', system-ui, sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,248,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--dim)}
+.nav-logo{font-family:var(--serif);font-size:20px;letter-spacing:0.04em;color:var(--ink);text-decoration:none}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{font-size:13px;font-weight:500;color:var(--ink2);text-decoration:none;padding:6px 14px;border-radius:6px;transition:color 0.15s,background 0.15s}
+.nav-link:hover{color:var(--blue);background:var(--blue-l)}
+.nav-cta{font-size:13px;font-weight:500;padding:8px 20px;background:var(--blue);color:#fff;border:none;border-radius:6px;cursor:pointer;text-decoration:none;transition:background 0.15s}
+.nav-cta:hover{background:var(--blue-d)}
+
+/* HERO */
+.hero{padding:120px 48px 40px;max-width:1100px;margin:0 auto;text-align:center}
+.kicker{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,5vw,52px);line-height:1.1;margin-bottom:16px;color:var(--ink)}
+.hero p{font-size:17px;color:var(--muted);font-weight:300;max-width:600px;margin:0 auto 32px;line-height:1.6}
+
+/* SEARCH & TABS CONTAINER */
+.search-controls { max-width: 1000px; margin: 0 auto 40px; padding: 0 48px; }
+.search-box { position: relative; margin-bottom: 24px; }
+.search-box input { width: 100%; padding: 16px 20px 16px 48px; font-size: 16px; font-family: var(--sans); border: 1px solid var(--dim); border-radius: 12px; background: var(--white); color: var(--ink); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.search-box input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-l); }
+.search-box svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); fill: var(--muted); width: 18px; height: 18px; }
+.clear-search { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 500; display: none; }
+.clear-search:hover { color: var(--ink); }
+
+.tabs-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; border-bottom: 1px solid var(--dim); margin-bottom: 32px; scrollbar-width: none; }
+.tabs-nav::-webkit-scrollbar { display: none; }
+.tab-btn { padding: 10px 20px; font-size: 13.5px; font-weight: 500; color: var(--ink2); background: transparent; border: none; border-radius: 6px; cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+.tab-btn:hover { background: var(--blue-l); color: var(--blue); }
+.tab-btn.active { background: var(--blue); color: var(--white); }
+
+/* MAIN CONTENT LAYOUT */
+.main-layout { max-width: 1100px; margin: 0 auto; padding: 0 48px 100px; display: grid; grid-template-columns: 240px 1fr; gap: 48px; }
+.sidebar-toc { position: sticky; top: 80px; height: calc(100vh - 120px); overflow-y: auto; padding-right: 12px; }
+.sidebar-toc::-webkit-scrollbar { width: 4px; }
+.sidebar-toc::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 4px; }
+.toc-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.toc-link { display: block; font-size: 13.5px; color: var(--ink2); text-decoration: none; padding: 6px 12px; border-radius: 6px; border-left: 2px solid transparent; transition: all 0.15s; }
+.toc-link:hover { background: var(--blue-l); color: var(--blue); }
+.toc-link.active { border-left-color: var(--blue); color: var(--blue); font-weight: 500; background: var(--blue-l); }
+
+.content-area { min-width: 0; }
+.manual-section { display: none; margin-bottom: 64px; scroll-margin-top: 80px; }
+.manual-section.active-tab { display: block; }
+.manual-section h2 { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 24px; border-bottom: 1px solid var(--dim); padding-bottom: 12px; }
+.manual-section h3 { font-family: var(--serif); font-size: 20px; color: var(--ink); margin-top: 32px; margin-bottom: 16px; }
+.manual-section p { font-size: 15px; color: var(--ink2); margin-bottom: 16px; font-weight: 300; }
+
+.highlight { background-color: rgba(47, 91, 255, 0.15); border-radius: 2px; padding: 0 2px; }
+
+/* COMPONENT STYLES */
+.alert-box { background: var(--blue-l); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 20px 0; font-size: 14px; color: var(--ink2); }
+.alert-box strong { color: var(--blue); }
+
+.grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.card { background: var(--white); border: 1px solid var(--dim); border-radius: 12px; padding: 24px; transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15, 15, 16, 0.03); }
+.card-icon { font-size: 24px; margin-bottom: 12px; }
+.card h4 { font-family: var(--serif); font-size: 17px; margin-bottom: 8px; color: var(--ink); }
+.card p { font-size: 13.5px; color: var(--muted); margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; background: var(--white); border: 1px solid var(--dim); border-radius: 8px; overflow: hidden; }
+th, td { padding: 12px 18px; text-align: left; border-bottom: 1px solid var(--dim); }
+th { background: #f0f0ee; font-weight: 600; color: var(--ink); }
+tr:last-child td { border-bottom: none; }
+
+ol, ul { margin-left: 24px; margin-bottom: 16px; font-size: 15px; color: var(--ink2); font-weight: 300; }
+li { margin-bottom: 8px; }
+li::marker { color: var(--blue); }
+
+.workflow-step { position: relative; padding-left: 32px; margin-bottom: 24px; }
+.workflow-step::before { content: attr(data-step); position: absolute; left: 0; top: 0; width: 22px; height: 22px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.workflow-step h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+.workflow-step p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
+
+/* FAQ ACCORDION */
+.accordion { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+.accordion-item { background: var(--white); border: 1px solid var(--dim); border-radius: 8px; overflow: hidden; transition: border-color 0.2s; }
+.accordion-item:hover { border-color: var(--blue); }
+.accordion-header { padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: var(--serif); font-size: 16px; color: var(--ink); font-weight: 500; user-select: none; }
+.accordion-icon { transition: transform 0.2s; font-size: 12px; color: var(--muted); }
+.accordion-content { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out, padding 0.2s ease-out; font-size: 14px; color: var(--muted); font-weight: 300; border-top: 1px solid transparent; }
+.accordion-item.active { border-color: var(--blue); }
+.accordion-item.active .accordion-icon { transform: rotate(90deg); }
+.accordion-item.active .accordion-content { padding: 16px 24px; max-height: 200px; border-top-color: var(--dim); }
+
+/* FOOTER & MEDIA */
+footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+.footer-logo{font-family:var(--serif);font-size:15px;color:var(--ink)}
+
+@media(max-width:860px){
+  .main-layout { grid-template-columns: 1fr; gap: 24px; padding: 0 20px 64px; }
+  .sidebar-toc { display: none; }
+  .search-controls { padding: 0 20px; }
+  .hero { padding: 100px 20px 24px; }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 15px; }
+  .grid-cards { grid-template-columns: 1fr; }
+  nav { padding: 0 20px; }
+  .nav-link { display: none; }
+  .nav-cta { padding: 8px 14px; font-size: 12px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo"><img src="/logo.svg" alt="Archivault Logo" style="height:24px;margin-right:8px;vertical-align:middle;position:relative;top:-1px;">Archi<span>vault</span><sup style="font-size:9px;font-family:var(--sans);vertical-align:super;letter-spacing:0">™</sup></a>
+  <div class="nav-links">
+    <a href="/#pain" class="nav-link">How it works</a>
+    <a href="/features" class="nav-link">Features</a>
+    <a href="/pricing" class="nav-link">Pricing</a>
+    <a href="/manual" class="nav-link" style="color:var(--blue)">Manual</a>
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="/contact" class="nav-link">Contact</a>
+    <a href="/onboarding" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="kicker">Help Center</p>
+  <h1>Archivault User Manuals</h1>
+  <p>Learn how to configure, run, and execute projects efficiently on Archivault. Organize everything room-by-room and keep all records connected.</p>
+</div>
+
+<div class="search-controls">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    <input type="text" id="search-input" placeholder="Search across all manuals (e.g., 'white-label', 'site log', 'approval')..." onkeyup="performSearch()">
+    <button class="clear-search" id="clear-search-btn" onclick="clearSearch()">Clear</button>
+  </div>
+  
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">All Manuals</button>
+    <button class="tab-btn" data-tab="admin" onclick="switchTab('admin')">Admin Guide</button>
+    <button class="tab-btn" data-tab="team" onclick="switchTab('team')">Team Portal</button>
+    <button class="tab-btn" data-tab="vendor" onclick="switchTab('vendor')">Vendor Portal</button>
+    <button class="tab-btn" data-tab="trades" onclick="switchTab('trades')">Trades &amp; Execution</button>
+    <button class="tab-btn" data-tab="workflows" onclick="switchTab('workflows')">Workflows &amp; FAQ</button>
+  </div>
+</div>
+
+<div class="main-layout">
+  <aside class="sidebar-toc">
+    <div class="toc-title">ON THIS PAGE</div>
+    <ul class="toc-list" id="toc-list-container">
+      <!-- Auto-generated by JS based on active manuals -->
+    </ul>
+  </aside>
+  
+  <main class="content-area" id="manuals-content">
+    
+    <!-- CORE OVERVIEW -->
+    <section class="manual-section active-tab" data-role="general" id="system-overview">
+      <h2>System Overview</h2>
+      <p>Archivault is a SaaS operating system for architecture and interior design firms. It replaces the scattered mix of WhatsApp chats, phone calls, Excel trackers, Google Drive folders, and memory-based decisions with a single, structured source of truth for every project.</p>
+      
+      <div class="alert-box">
+        <strong>Core Philosophy:</strong> Everything in Archivault is organized room-by-room. This creates total traceability — from the top-level project down to exactly which vendor supplied which material.
+      </div>
+      
+      <h3>The Project Backbone</h3>
+      <p>All data in Archivault follows a strict structural hierarchy:</p>
+      <ol>
+        <li><strong>Firm</strong> — Your company's account.</li>
+        <li><strong>Architect</strong> — The main user running projects.</li>
+        <li><strong>Project</strong> — A single client job.</li>
+        <li><strong>Rooms</strong> — The physical spaces inside a project (e.g., Living Room, Kitchen).</li>
+        <li><strong>Materials</strong> — The items specified for each room.</li>
+        <li><strong>Approval Status</strong> — The state of each design or material decision.</li>
+      </ol>
+      
+      <h3>Four Core Roles</h3>
+      <p>User access to Archivault is scoped strictly by role:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Primary Responsibility</th>
+            <th>Platform Visibility &amp; Control</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Architect (Main User)</strong></td>
+            <td>Manages projects, budgets, and clients.</td>
+            <td>Full control over projects, pricing, team assignments, and final approvals.</td>
+          </tr>
+          <tr>
+            <td><strong>Team Member</strong></td>
+            <td>Uploads site updates, creates designs, drafts logs.</td>
+            <td>Can edit assigned rooms, upload renders/drawings, and log site visits. No budget control.</td>
+          </tr>
+          <tr>
+            <td><strong>Client</strong></td>
+            <td>Reviews status, requests revisions, approves items.</td>
+            <td>View-only dashboard. Can approve/reject materials and designs, and comment.</td>
+          </tr>
+          <tr>
+            <td><strong>Admin</strong></td>
+            <td>Manages firm settings, billing, and user access.</td>
+            <td>Full control over firm-wide preferences, subscriptions, and white-label settings.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ADMIN MANUAL -->
+    <section class="manual-section active-tab" data-role="admin" id="admin-guide">
+      <h2>Admin User Manual</h2>
+      <p>As the Admin, you configure and manage the environment where your firm's architects, team members, and clients collaborate.</p>
+      
+      <h3>Setting Up Your Firm</h3>
+      <p>To establish your workspace when launching Archivault:</p>
+      <ol>
+        <li>Go to <strong>Settings</strong> and enter your firm's legal name, logo, and brand color coordinates.</li>
+        <li>Configure default <strong>Material Categories</strong> (e.g., Tiles, Furniture, Lighting, Plumbing) to ensure clean reporting.</li>
+        <li>Visit the <strong>Billing</strong> section to manage active subscriptions.</li>
+      </ol>
+
+      <h3>White-Label Branding</h3>
+      <p>Enterprise plan Admins can mask Archivault branding to deliver a custom experience:</p>
+      <ul>
+        <li>Set up a custom subdomain (e.g., <em>portal.yourfirmname.com</em>).</li>
+        <li>Apply custom theme overrides so the interface matches your exact brand colors.</li>
+        <li>Clients see your brand, colors, and logo, making the portal feel entirely built by you.</li>
+      </ul>
+
+      <h3>Adding and Managing People</h3>
+      <p>Invite users to join projects by specifying their email and assigning them a role. Access permissions are locked to the role structure. Only Admins can modify overall user roles, change billing information, or set firm defaults.</p>
+    </section>
+
+    <!-- TEAM PORTAL MANUAL -->
+    <section class="manual-section active-tab" data-role="team" id="team-portal-guide">
+      <h2>Team Portal User Manual</h2>
+      <p>The Team Portal is designed for designers, draftsmen, and project team members to execute project tasks scoped by the Architect.</p>
+      
+      <h3>Site Logs &amp; Progress Updates</h3>
+      <p>Team members upload site logs to maintain a running timeline of execution:</p>
+      <ol>
+        <li>Navigate to the project and select <strong>Site Logs</strong>.</li>
+        <li>Click <strong>Add Log</strong>, choose the date, and specify the weather/site conditions.</li>
+        <li>Upload site photos and input progress updates, issues observed, or delays.</li>
+        <li>Save to sync updates to the Architect's dashboard and Client portal instantly.</li>
+      </ol>
+
+      <h3>Design Management &amp; Version Control</h3>
+      <p>Archivault manages 2D drawings, 3D renders, and layout plans, solving the "which file is the latest?" problem:</p>
+      <ul>
+        <li><strong>Version History:</strong> Every design holds a stack of versions (v1, v2, v3). Never overwrite a file; upload it as a new version.</li>
+        <li><strong>Change Logs:</strong> When uploading a revision, type a brief description of what changed and why.</li>
+        <li><strong>Traceability:</strong> Each design has its own approval status. Do not begin site execution until a design version is marked <strong>Approved</strong>.</li>
+      </ul>
+
+      <h3>Communicating on the Platform</h3>
+      <p>All communication stays tied directly to the relevant project. Use the project chat room to discuss specifications, ask questions, or provide updates. This keeps conversations linked to the decisions they are about and replaces messy WhatsApp threads.</p>
+    </section>
+
+    <!-- VENDOR PORTAL MANUAL -->
+    <section class="manual-section active-tab" data-role="vendor" id="vendor-portal-guide">
+      <h2>Vendor Portal Guide</h2>
+      <p>The Vendor Portal manages supplier contacts, ratings, and execution histories in one structured, searchable database.</p>
+      
+      <h3>Centralized Vendor Profiles</h3>
+      <p>Architects and Team Members access a shared directory of vendors, storing:</p>
+      <ul>
+        <li><strong>Contact Details:</strong> Address, phone numbers, and primary contact details.</li>
+        <li><strong>Categories:</strong> Matched to material types (e.g., Tiles, Plumbing, Lighting) for fast filtering.</li>
+        <li><strong>Ratings:</strong> A metric indicating delivery quality, responsiveness, and reliability based on past projects.</li>
+        <li><strong>Lead Times:</strong> The typical duration required to supply items, helping the team plan schedules realistically.</li>
+      </ul>
+
+      <h3>Connecting Vendors to Materials</h3>
+      <p>When specifying a material in a room, you link a vendor from the database. If a tile contractor needs to look up the source of a material, they look at the material card to see who is supplying it, the cost, and its approval status.</p>
+    </section>
+
+    <!-- TRADES PORTAL MANUAL -->
+    <section class="manual-section active-tab" data-role="trades" id="trades-guide">
+      <h2>Trades &amp; Execution Manual</h2>
+      <p>This manual covers how Trades users (contractors, subcontractors, carpenters, plumbers, and fabricators) interact with Archivault to execute site work.</p>
+      
+      <h3>Access &amp; Scoped Visibility</h3>
+      <p>As a Trades user, you are invited to projects by the Architect. You can only see the projects and specific rooms you are assigned to. You cannot edit overall project budgets, view general billing details, or access information about other vendors. Your primary focus is updating assigned materials and logging progress.</p>
+
+      <h3>Managing Assigned Materials</h3>
+      <p>For your assigned material scopes, you are responsible for keeping specifications updated:</p>
+      <ol>
+        <li>Locate the assigned material in the room list (e.g., Living Room &gt; Flooring &gt; Marazzi Tile).</li>
+        <li>Update cost details, specifications, or color selections as finalized.</li>
+        <li>Monitor the <strong>Status</strong>:
+          <ul>
+            <li><strong>Pending:</strong> Under review. Do not procure yet.</li>
+            <li><strong>Approved:</strong> Cleared by the client. Proceed with procurement or installation.</li>
+            <li><strong>Rejected / Revision Requested:</strong> Change required. Check client comments for what to modify.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Checking Designs Before Execution</h3>
+      <div class="alert-box">
+        <strong>Critical Safety Step:</strong> Always check the design's <strong>Approval Status</strong> and ensure you are looking at the latest version (e.g., v3 - Approved) before starting site execution. This prevents costly mistakes from executing outdated drawings.
+      </div>
+
+      <h3>Adding Site Progress Logs</h3>
+      <p>Update the Architect and Client directly by logging your site updates:</p>
+      <ol>
+        <li>Click <strong>Site Logs</strong> and select <strong>New Log Entry</strong>.</li>
+        <li>Upload clear photos of the progress (e.g., completed masonry, plumbing lines laid).</li>
+        <li>Type a brief note explaining what was completed, any issues faced, or coordinate requirements.</li>
+        <li>Submit to log the update to the timeline.</li>
+      </ol>
+    </section>
+
+    <!-- EVERYDAY WORKFLOWS & FAQ -->
+    <section class="manual-section active-tab" data-role="workflows" id="workflows-faq">
+      <h2>Workflows &amp; FAQ</h2>
+      
+      <h3>Everyday Workflows</h3>
+      
+      <div class="workflow-step" data-step="1">
+        <h4>Project Setup</h4>
+        <p>Architect creates project &rarr; adds client &rarr; defines the room layout (Living Room, Kitchen) &rarr; assigns team &rarr; sets budget boundaries.</p>
+      </div>
+      
+      <div class="workflow-step" data-step="2">
+        <h4>Material Flow</h4>
+        <p>Team specifies material &rarr; links vendor from database &rarr; material status is set to Pending &rarr; Client approves or requests revisions.</p>
+      </div>
+      
+      <div class="workflow-step" data-step="3">
+        <h4>Design Flow</h4>
+        <p>Designer uploads render/drawing &rarr; updates version stack &rarr; logs changes &rarr; Client approves or comments &rarr; Trades execute based on the approved version.</p>
+      </div>
+
+      <div class="workflow-step" data-step="4">
+        <h4>Budget Flow</h4>
+        <p>Architect sets allocation &rarr; costs are recorded automatically as materials are assigned and priced &rarr; budget charts show remaining balance in real time.</p>
+      </div>
+
+      <div class="workflow-step" data-step="5">
+        <h4>Execution Flow</h4>
+        <p>Team/Trades visit site &rarr; log photos and notes directly &rarr; progress is synced in real-time, removing WhatsApp group update chaos.</p>
+      </div>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            What should I do if a material says "Revision Requested"?
+            <span class="accordion-icon">&#9656;</span>
+          </div>
+          <div class="accordion-content">
+            Open the material details card to read comments from the Client or Architect. Make the necessary changes (e.g., brand, price, or dimension), update the record, and the status will return to Pending for review.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            How do I know which design file is the latest approved one?
+            <span class="accordion-icon">&#9656;</span>
+          </div>
+          <div class="accordion-content">
+            Navigate to the Designs tab of the room. The system highlights the active, approved version (e.g., v2 - Approved). Avoid downloading or executing older versions listed below it in the history stack.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            Can a Trades or Vendor user edit overall project budgets?
+            <span class="accordion-icon">&#9656;</span>
+          </div>
+          <div class="accordion-content">
+            No. Budget controls are strictly limited to the Architect role. Trades and Vendors can only see or edit cost fields directly assigned to their specific materials, ensuring private financial data remains secure.
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            What happens if I cannot see a project I was told I'm added to?
+            <span class="accordion-icon">&#9656;</span>
+          </div>
+          <div class="accordion-content">
+            Contact the project's main Architect or the firm's Admin. They must confirm that your email is invited to the project and that your account role is set up correctly in the team database.
+          </div>
+        </div>
+      </div>
+
+      <h3>Glossary</h3>
+      <dl style="font-size:14.5px;color:var(--ink2);font-weight:300;line-height:1.6;display:grid;grid-template-columns:180px 1fr;gap:16px 24px;background:var(--white);padding:24px;border:1px solid var(--dim);border-radius:12px">
+        <dt style="font-weight:600;color:var(--ink)">Project</dt>
+        <dd>A single client job containing rooms, materials, designs, budget trackers, and site logs.</dd>
+        
+        <dt style="font-weight:600;color:var(--ink)">Room</dt>
+        <dd>The primary workspace organizing unit inside a project (e.g., Living Room, Bedroom).</dd>
+        
+        <dt style="font-weight:600;color:var(--ink)">Material</dt>
+        <dd>An item specified within a room (furniture, tiles, lighting) tracking cost, vendor, and status.</dd>
+        
+        <dt style="font-weight:600;color:var(--ink)">Version History</dt>
+        <dd>The stack of uploads for a single drawing or render, showing who changed what and when.</dd>
+        
+        <dt style="font-weight:600;color:var(--ink)">Site Log</dt>
+        <dd>A progress update, photo, or report generated during a site visit to document work done.</dd>
+      </dl>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span>
+    <span class="footer-logo"><img src="/logo.svg" alt="Archivault Logo" style="height:20px;margin-right:6px;vertical-align:middle;position:relative;top:-1px;">Archivault™</span>
+    <span style="display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:300">A brand by Aashiyana Build Pro Mart</span>
+  </span>
+  <span>Built for architecture &amp; interior design firms in India</span>
+  <span style="display:flex;gap:20px">
+    <a href="/manual" style="color:var(--muted);text-decoration:none;font-size:12.5px">Manual</a>
+    <a href="/pricing" style="color:var(--muted);text-decoration:none;font-size:12.5px">Pricing</a>
+    <a href="/blog/" style="color:var(--muted);text-decoration:none;font-size:12.5px">Blog</a>
+    <a href="/contact" style="color:var(--muted);text-decoration:none;font-size:12.5px">Contact</a>
+    <a href="/privacy" style="color:var(--muted);text-decoration:none;font-size:12.5px">Privacy</a>
+    <a href="/terms" style="color:var(--muted);text-decoration:none;font-size:12.5px">Terms</a>
+  </span>
+</footer>
+
+<script>
+// Interactive Tabs
+function switchTab(role) {
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.manual-section');
+  
+  tabs.forEach(tab => {
+    if (tab.getAttribute('data-tab') === role) {
+      tab.classList.add('active');
+    } else {
+      tab.classList.remove('active');
+    }
+  });
+
+  sections.forEach(sec => {
+    const secRole = sec.getAttribute('data-role');
+    if (role === 'all' || secRole === role || secRole === 'general') {
+      sec.classList.add('active-tab');
+    } else {
+      sec.classList.remove('active-tab');
+    }
+  });
+
+  generateTOC();
+}
+
+// Generate Table of Contents
+function generateTOC() {
+  const tocContainer = document.getElementById('toc-list-container');
+  tocContainer.innerHTML = '';
+  
+  const activeSections = document.querySelectorAll('.manual-section.active-tab');
+  
+  activeSections.forEach(sec => {
+    const titleText = sec.querySelector('h2').textContent;
+    const secId = sec.getAttribute('id');
+    
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#${secId}" class="toc-link" onclick="highlightTOC(this)">${titleText}</a>`;
+    tocContainer.appendChild(li);
+    
+    // Also parse h3 subheadings inside the section
+    const subheaders = sec.querySelectorAll('h3');
+    subheaders.forEach((sub, index) => {
+      const subId = secId + '-sub-' + index;
+      sub.setAttribute('id', subId);
+      
+      const subLi = document.createElement('li');
+      subLi.style.paddingLeft = '12px';
+      subLi.innerHTML = `<a href="#${subId}" class="toc-link" style="font-size:12px;color:var(--muted);" onclick="highlightTOC(this)">${sub.textContent}</a>`;
+      tocContainer.appendChild(subLi);
+    });
+  });
+}
+
+function highlightTOC(element) {
+  const links = document.querySelectorAll('.toc-link');
+  links.forEach(l => l.classList.remove('active'));
+  element.classList.add('active');
+}
+
+// Live Search & Filter
+function performSearch() {
+  const input = document.getElementById('search-input');
+  const filter = input.value.toLowerCase().trim();
+  const clearBtn = document.getElementById('clear-search-btn');
+  const sections = document.querySelectorAll('.manual-section');
+  
+  if (filter.length > 0) {
+    clearBtn.style.display = 'block';
+  } else {
+    clearBtn.style.display = 'none';
+    clearHighlights();
+    // Restore default tab filters
+    const activeTab = document.querySelector('.tab-btn.active').getAttribute('data-tab');
+    switchTab(activeTab);
+    return;
+  }
+
+  sections.forEach(sec => {
+    const textContent = sec.textContent.toLowerCase();
+    
+    if (textContent.includes(filter)) {
+      sec.classList.add('active-tab');
+      highlightText(sec, filter);
+    } else {
+      sec.classList.remove('active-tab');
+    }
+  });
+
+  generateTOC();
+}
+
+function highlightText(element, query) {
+  // Clear previous highlights
+  clearHighlights(element);
+  
+  // Recursively highlight text nodes
+  const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  const nodesToReplace = [];
+  
+  while (node = walk.nextNode()) {
+    const parent = node.parentNode;
+    if (parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.classList.contains('highlight')) continue;
+    
+    const index = node.nodeValue.toLowerCase().indexOf(query);
+    if (index >= 0) {
+      nodesToReplace.push(node);
+    }
+  }
+
+  nodesToReplace.forEach(node => {
+    const val = node.nodeValue;
+    const parent = node.parentNode;
+    const span = document.createElement('span');
+    
+    let lastIndex = 0;
+    let matchIndex = val.toLowerCase().indexOf(query);
+    
+    while (matchIndex >= 0) {
+      // Append preceding text
+      span.appendChild(document.createTextNode(val.substring(lastIndex, matchIndex)));
+      
+      // Append highlighted match
+      const highlightSpan = document.createElement('span');
+      highlightSpan.className = 'highlight';
+      highlightSpan.textContent = val.substring(matchIndex, matchIndex + query.length);
+      span.appendChild(highlightSpan);
+      
+      lastIndex = matchIndex + query.length;
+      matchIndex = val.toLowerCase().indexOf(query, lastIndex);
+    }
+    
+    // Append remaining text
+    span.appendChild(document.createTextNode(val.substring(lastIndex)));
+    parent.replaceChild(span, node);
+  });
+}
+
+function clearHighlights(element = document.body) {
+  const highlights = element.querySelectorAll('.highlight');
+  highlights.forEach(hl => {
+    const parent = hl.parentNode;
+    if (parent) {
+      parent.replaceChild(document.createTextNode(hl.textContent), hl);
+      // Normalize parent to merge sibling text nodes
+      parent.normalize();
+    }
+  });
+}
+
+function clearSearch() {
+  document.getElementById('search-input').value = '';
+  performSearch();
+}
+
+// Accordion Toggle
+function toggleAccordion(header) {
+  const item = header.parentNode;
+  const isActive = item.classList.contains('active');
+  
+  // Close all accordions
+  const items = document.querySelectorAll('.accordion-item');
+  items.forEach(i => {
+    i.classList.remove('active');
+    i.querySelector('.accordion-content').style.maxHeight = null;
+  });
+
+  if (!isActive) {
+    item.classList.add('active');
+    const content = item.querySelector('.accordion-content');
+    content.style.maxHeight = content.scrollHeight + "px";
+  }
+}
+
+// Init
+window.onload = () => {
+  switchTab('all');
+};
+</script>
+</body>
+</html>
