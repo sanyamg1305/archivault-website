@@ -674,111 +674,17 @@ h2.section-title em { font-style: italic; }
 }
 
 /* ── TOGGLE SECTION ───────────────────────── */
-#contrast { padding: 100px 48px; max-width: 1100px; margin: 0 auto; }
 
-.toggle-wrap {
-  display: inline-flex;
-  background: var(--white);
-  border: 1px solid var(--dim);
-  border-radius: 8px; padding: 4px;
-  margin-bottom: 48px;
-  position: relative;
-}
-.tog-btn {
-  font-family: var(--sans);
-  font-size:14px; font-weight: 500;
-  padding: 9px 24px; border-radius: 6px;
-  border: none; background: none; cursor: pointer;
-  color: var(--muted); transition: color 0.22s;
-  position: relative; z-index: 1;
-}
-.tog-btn.active { color: #fff; }
-.tog-pill {
-  position: absolute;
-  top: 4px; bottom: 4px;
-  border-radius: 6px;
-  background: var(--ink);
-  box-shadow: 0 2px 8px rgba(11,18,32,0.2);
-  transition: left 0.28s cubic-bezier(0.34,1.56,0.64,1), width 0.28s cubic-bezier(0.34,1.56,0.64,1);
-  z-index: 0;
-}
 
-.contrast-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
-  position: relative;
-}
 /* grid fade when switching */
-.contrast-grid.switching { pointer-events: none; }
-.contrast-grid.switching .c-card { animation: cardOut 0.18s ease forwards; }
 
-.c-card {
-  padding: 24px 26px;
-  border-radius: 10px;
-  border: 1px solid var(--dim);
-  background: var(--white);
-  transition: border-color 0.2s, transform 0.22s, box-shadow 0.22s;
-  opacity: 0;
-  transform: translateY(18px) scale(0.97);
-  animation: cardIn 0.38s cubic-bezier(0.22,1,0.36,1) forwards;
-}
-.c-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: #b0bcd4;
-  box-shadow: 0 8px 28px rgba(11,18,32,0.08);
-}
-.c-card.bad  { border-left: 3px solid var(--red);   border-radius: 0 10px 10px 0; }
-.c-card.good { border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; }
 /* good cards: subtle green shimmer on entrance */
-.c-card.good { background: linear-gradient(135deg, #fff 80%, var(--green-l) 100%); }
-.c-card .c-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 5px; }
-.c-card .c-sub   { font-size:14px; color: var(--muted); line-height: 1.5; }
-.c-card .c-icon  { font-size:18px; margin-bottom: 12px; display: block; transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1); }
-.c-card:hover .c-icon { transform: scale(1.25) rotate(-4deg); }
 /* checkmark icon for good cards */
-.c-card.good .c-icon {
-  width: 28px; height: 28px;
-  background: var(--green); color: #fff;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 14px; font-weight: 700;
-  animation: checkPop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
-  opacity: 0;
-}
 
-@keyframes cardIn {
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes cardOut {
-  to { opacity: 0; transform: translateY(-10px) scale(0.96); }
-}
-@keyframes checkPop {
-  0%   { opacity: 0; transform: scale(0); }
-  60%  { transform: scale(1.2); }
-  100% { opacity: 1; transform: scale(1); }
-}
 
 /* ── CALCULATOR ───────────────────────────── */
-#calculator { background: var(--ink); color: var(--white); max-width: 100%; padding: 100px 0; }
-.calc-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
 
-.calc-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 56px; }
 
-.calc-sliders { display: flex; flex-direction: column; gap: 28px; }
-.slider-row label {
-  display: flex; justify-content: space-between; align-items: baseline;
-  font-size:14px; color: rgba(255,255,255,0.5);
-  margin-bottom: 10px;
-}
-.slider-row label strong {
-  font-size:17px; font-weight: 500; color: #fff;
-  transition: color 0.2s, transform 0.15s;
-  display: inline-block;
-}
-.slider-row label strong.bump {
-  color: #93B4F7;
-  transform: scale(1.12);
-}
 input[type=range] {
   width: 100%; -webkit-appearance: none; appearance: none;
   height: 3px; border-radius: 2px;
@@ -799,31 +705,6 @@ input[type=range]:active::-webkit-slider-thumb {
   box-shadow: 0 0 0 10px rgba(27,79,216,0.12);
 }
 
-.calc-results { display: flex; flex-direction: column; gap: 16px; }
-.result-card {
-  padding: 24px 28px;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: rgba(255,255,255,0.04);
-  transition: border-color 0.25s, background 0.25s, transform 0.2s;
-}
-.result-card:hover {
-  border-color: rgba(255,255,255,0.18);
-  background: rgba(255,255,255,0.07);
-  transform: translateX(4px);
-}
-.result-card .r-lbl { font-size:14px; color: rgba(255,255,255,0.4); text-transform:none; letter-spacing:0.01em; margin-bottom: 8px; }
-.result-card .r-val {
-  font-family: var(--serif); font-size:clamp(32px,4.2vw,48px); line-height: 1;
-  transition: transform 0.2s ease;
-}
-.result-card .r-val.pop { animation: valuePop 0.3s ease; }
-@keyframes valuePop {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.06); }
-  100% { transform: scale(1); }
-}
-.result-card .r-sub { font-size:14px; color: rgba(255,255,255,0.35); margin-top: 6px; }
 .r-red   { color: #F87171; }
 .r-green { color: #4ADE80; }
 .r-blue  { color: #93B4F7; }
@@ -917,26 +798,6 @@ h2.cta-title em { font-style: italic; color: var(--blue); }
   font-size: 17px; color: var(--muted); font-weight: 300;
   max-width: 480px; margin: 0 auto 44px; line-height: 1.65;
 }
-.outcome-list {
-  display: flex; flex-direction: column; gap: 10px;
-  max-width: 480px; margin: 0 auto 52px;
-  text-align: left;
-}
-.outcome-item {
-  display: flex; align-items: flex-start; gap: 12px;
-  font-size: 14px; color: var(--ink2);
-  opacity: 0;
-  transform: translateX(-16px);
-  transition: opacity 0.4s ease, transform 0.4s ease, color 0.2s;
-}
-.outcome-item.visible { opacity: 1; transform: translateX(0); }
-.outcome-item:hover { color: var(--ink); }
-.outcome-item::before {
-  content: '→';
-  color: var(--blue); font-weight: 500; flex-shrink: 0; margin-top: 1px;
-  transition: transform 0.2s;
-}
-.outcome-item:hover::before { transform: translateX(4px); }
 
 /* ── FOOTER ───────────────────────────────── */
 footer {
@@ -1023,7 +884,7 @@ body:hover #cursor-dot { opacity: 1; }
 
   /* Sections */
   section { padding: 64px 20px; }
-  .pain-inner, .calc-inner { padding: 0 20px; }
+  .pain-inner{ padding: 0 20px; }
   #pain { padding: 64px 0; }
 
   /* Pain grid */
@@ -1034,15 +895,8 @@ body:hover #cursor-dot { opacity: 1; }
   .pain-cell:last-child { border-bottom: none; }
 
   /* Contrast toggle */
-  #contrast { padding: 64px 20px; }
-  .toggle-wrap { width: 100%; }
-  .tog-btn { flex: 1; padding: 9px 12px; }
-  .contrast-grid { grid-template-columns: 1fr; }
 
   /* Calculator */
-  #calculator { padding: 64px 0; }
-  .calc-layout { grid-template-columns: 1fr; gap: 40px; }
-  .result-card .r-val { font-size:clamp(24px,3vw,32px); }
 
   /* Testimonials */
   #testimonials { padding: 64px 20px; }
@@ -1060,7 +914,6 @@ body:hover #cursor-dot { opacity: 1; }
 
   /* CTA */
   #cta { padding: 64px 20px; }
-  .outcome-list { max-width: 100%; }
 
   /* Footer */
   footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
@@ -1271,7 +1124,7 @@ body:hover #cursor-dot { opacity: 1; }
           Archivault is the operating system for the architect-client relationship - so great work finally gets the experience it deserves.
         </p>
         <div class="hero-actions fade-up" style="transition-delay:.22s">
-          <a href="#cta" class="btn-primary">See how it works</a>
+          <a href="#product-demo" class="btn-primary">See how it works</a>
           <a href="#pain" class="btn-ghost">What's breaking right now</a>
         </div>
       </div>
@@ -1346,18 +1199,18 @@ body:hover #cursor-dot { opacity: 1; }
       It's never the design<br>that <em>loses</em> a client.
     </h2>
     <p style="font-size:17px;color:rgba(255,255,255,0.4);max-width:520px;font-weight:300;transition-delay:.14s" class="fade-up">
-      It's the silence, the lost approvals, the budget surprises, and the feeling of being kept in the dark. Here's what your client is thinking right now.
+      It is the silence, the lost approvals and the budget surprises. Here is what your client thinks right now.
     </p>
     <div class="pain-grid fade-up" style="transition-delay:.2s">
       <div class="pain-cell">
         <div class="emotion em-red">Anxiety</div>
         <div class="quote">"I don't know what's happening on site."</div>
-        <div class="impact">They start calling to fill the information void. Every call signals you're not in control.</div>
+        <div class="impact">They call to fill the silence, and every call says you are not in control.</div>
       </div>
       <div class="pain-cell">
         <div class="emotion em-amber">Doubt</div>
         <div class="quote">"I approved something weeks ago - was it acted on?"</div>
-        <div class="impact">Once doubt sets in, it spreads to everything - your decisions, your taste, your judgment.</div>
+        <div class="impact">Doubt spreads fast to your decisions and your taste.</div>
       </div>
       <div class="pain-cell">
         <div class="emotion em-red">Distrust</div>
@@ -1367,7 +1220,7 @@ body:hover #cursor-dot { opacity: 1; }
       <div class="pain-cell">
         <div class="emotion em-amber">Fear</div>
         <div class="quote">"I just hope this turns out okay."</div>
-        <div class="impact">Hope is not the feeling you want your client to have. Confidence is. And confidence comes from visibility.</div>
+        <div class="impact">Hope is not the feeling you want in a client. Confidence is.</div>
       </div>
     </div>
     <p style="margin-top:48px;font-size:18px;font-family:'DM Serif Display',serif;color:rgba(255,255,255,0.6);font-style:italic;max-width:580px" class="fade-up" style="transition-delay:.28s">
@@ -1586,78 +1439,13 @@ body:hover #cursor-dot { opacity: 1; }
   </div>
 </div>
 
-<!-- CONTRAST TOGGLE -->
-<div id="contrast">
-  <p class="section-kicker dark fade-up">The contrast</p>
-  <h2 class="section-title fade-up" style="transition-delay:.08s">
-    The firms winning right now<br><em>look different.</em>
-  </h2>
-  <br>
-  <div class="toggle-wrap fade-up" style="transition-delay:.14s" id="toggle-wrap">
-    <div class="tog-pill" id="tog-pill"></div>
-    <button class="tog-btn active" id="tog-before" onclick="toggleContrast('before')">Without Archivault</button>
-    <button class="tog-btn" id="tog-after"  onclick="toggleContrast('after')">With Archivault</button>
-  </div>
-  <div class="contrast-grid" id="contrast-grid"></div>
-</div>
-
-<!-- CALCULATOR -->
-<div id="calculator">
-  <div class="calc-inner">
-    <p class="section-kicker light fade-up">The real cost</p>
-    <h2 class="section-title fade-up" style="color:#fff;transition-delay:.08s">
-      Calculate what chaos<br><em>is costing your firm.</em>
-    </h2>
-    <div class="calc-layout">
-      <div class="calc-sliders fade-up" style="transition-delay:.18s">
-        <div class="slider-row">
-          <label>Projects per year <strong id="v-proj">10</strong></label>
-          <input type="range" min="3" max="40" value="10" step="1" id="s-proj" oninput="calcUpdate(this)">
-        </div>
-        <div class="slider-row">
-          <label>Avg project value <strong id="v-val">₹40L</strong></label>
-          <input type="range" min="5" max="300" value="40" step="5" id="s-val" oninput="calcUpdate(this)">
-        </div>
-        <div class="slider-row">
-          <label>Hours/week on client updates <strong id="v-hrs">5 hrs</strong></label>
-          <input type="range" min="1" max="25" value="5" step="1" id="s-hrs" oninput="calcUpdate(this)">
-        </div>
-        <div class="slider-row">
-          <label>% clients who refer you <strong id="v-ref">20%</strong></label>
-          <input type="range" min="0" max="100" value="20" step="5" id="s-ref" oninput="calcUpdate(this)">
-        </div>
-        <p style="font-size:12px;color:rgba(255,255,255,0.25);margin-top:4px;line-height:1.6">
-          Archivault targets a 60% referral rate for firms using structured client visibility.
-        </p>
-      </div>
-      <div class="calc-results fade-up" style="transition-delay:.26s">
-        <div class="result-card">
-          <div class="r-lbl">Pipeline lost annually</div>
-          <div class="r-val r-red" id="r-lost">₹0</div>
-          <div class="r-sub">From referrals you're not getting at your current rate</div>
-        </div>
-        <div class="result-card">
-          <div class="r-lbl">Hours wasted per year</div>
-          <div class="r-val r-blue" id="r-hrs">240 hrs</div>
-          <div class="r-sub">Chasing updates, approvals & status calls</div>
-        </div>
-        <div class="result-card">
-          <div class="r-lbl">Unlocked at 60% referrals</div>
-          <div class="r-val r-green" id="r-unlock">₹0</div>
-          <div class="r-sub">Additional pipeline when clients become your sales team</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- TESTIMONIALS -->
 <div id="testimonials">
   <p class="section-kicker fade-up">From the firms using Archivault</p>
   <h2 class="section-title fade-up" style="transition-delay:.08s">What architects are saying.</h2>
   <div class="testi-grid fade-up" style="transition-delay:.16s">
     <div class="testi-card">
-      <div class="testi-quote">"Before Archivault, every client was calling me twice a week asking for updates. Now they check in on their own and actually feel calm. My stress levels dropped before theirs did."</div>
+      <div class="testi-quote">"Before Archivault, every client called me twice a week for updates. Now they check on their own and feel calm."</div>
       <div class="testi-author">
         <div class="testi-avatar">RK</div>
         <div>
@@ -1667,7 +1455,7 @@ body:hover #cursor-dot { opacity: 1; }
       </div>
     </div>
     <div class="testi-card">
-      <div class="testi-quote">"We had a billing dispute on almost every third project. Approvals were lost in WhatsApp, costs were a surprise at handover. Since we moved to Archivault, we haven't had a single dispute in 8 months."</div>
+      <div class="testi-quote">"We used to have a billing dispute on almost every third project. Since Archivault, no disputes in eight months."</div>
       <div class="testi-author">
         <div class="testi-avatar">SP</div>
         <div>
@@ -1677,7 +1465,7 @@ body:hover #cursor-dot { opacity: 1; }
       </div>
     </div>
     <div class="testi-card">
-      <div class="testi-quote">"Two of my last four clients referred someone before the project even ended. That never happened before. The experience is just different now - clients feel like they're part of it."</div>
+      <div class="testi-quote">"Two of my last four clients referred someone before the project ended. That never happened before."</div>
       <div class="testi-author">
         <div class="testi-avatar">AM</div>
         <div>
@@ -1717,14 +1505,14 @@ body:hover #cursor-dot { opacity: 1; }
         <div class="pp-icon">✓</div>
         <div>
           <div class="pp-title">No per-seat fees</div>
-          <div class="pp-sub">Add your whole team. Pricing is per firm, not per person.</div>
+          <div class="pp-sub">Add your whole team. Pricing is per firm.</div>
         </div>
       </div>
       <div class="pricing-point">
         <div class="pp-icon">✓</div>
         <div>
           <div class="pp-title">No per-client charges</div>
-          <div class="pp-sub">Run 5 projects or 50. Every client gets a portal at no extra cost.</div>
+          <div class="pp-sub">Run 5 projects or 50. Every client gets a portal.</div>
         </div>
       </div>
       <div class="pricing-point">
@@ -1800,27 +1588,20 @@ body:hover #cursor-dot { opacity: 1; }
       <div class="faq-a">Your data is yours. You can export all project records, approvals, documents, and communications before cancelling. We don't hold your data hostage and we don't make it hard to leave - though most firms don't want to.</div>
     </div>
   </div>
-</div>
 
-<!-- CTA -->
-<div id="cta">
-  <p class="section-kicker dark fade-up">This is what you're building towards</p>
-  <h2 class="cta-title fade-up" style="transition-delay:.08s">
-    Clarity. Structure.<br><em>Control.</em>
-  </h2>
-  <p class="cta-sub fade-up" style="transition-delay:.14s">
-    The operating system for how great firms build great client relationships.
-  </p>
-  <div class="outcome-list" id="outcome-list" style="transition-delay:.2s">
-    <div class="outcome-item">Clients who trust you before the project ends</div>
-    <div class="outcome-item">Approvals that are documented, not debated</div>
-    <div class="outcome-item">Budgets that build confidence, not anxiety</div>
-    <div class="outcome-item">A business that grows on word of mouth, not cold outreach</div>
-    <div class="outcome-item">The reputation: <em>the firm that makes clients feel taken care of</em></div>
+  <!-- CTA: closes the same section as the questions -->
+  <div id="cta">
+    <p class="section-kicker dark fade-up">This is what you're building towards</p>
+    <h2 class="cta-title fade-up" style="transition-delay:.08s">
+      Clarity. Structure.<br><em>Control.</em>
+    </h2>
+    <p class="cta-sub fade-up" style="transition-delay:.14s">
+      One system for how your firm builds client relationships.
+    </p>
+    <a href="https://calendar.app.google/YYfKLqwQS4JDQmht6" class="btn-primary fade-up" target="_blank" rel="noopener" style="transition-delay:.2s;padding:16px 40px">
+      Request a demo →
+    </a>
   </div>
-  <a href="https://calendar.app.google/YYfKLqwQS4JDQmht6" class="btn-primary fade-up" target="_blank" rel="noopener" style="transition-delay:.26s;font-size:14px;padding:16px 40px">
-    Request a demo →
-  </a>
 </div>
 
 <!-- FOOTER -->
@@ -1861,150 +1642,14 @@ document.addEventListener('mousemove', e => {
   dot.style.left = e.clientX + 'px';
   dot.style.top  = e.clientY + 'px';
 });
-document.querySelectorAll('a,button,input[type=range],.pain-cell,.c-card').forEach(el => {
+document.querySelectorAll('a,button,input[type=range],.pain-cell').forEach(el => {
   el.addEventListener('mouseenter', () => dot.style.transform = 'translate(-50%,-50%) scale(2.5)');
   el.addEventListener('mouseleave', () => dot.style.transform = 'translate(-50%,-50%) scale(1)');
 });
 
-/* ── CONTRAST DATA ── */
-const beforeData = [
-  { icon: '📱', title: 'Client calls to ask for updates',        sub: 'You stop designing. They lose confidence.' },
-  { icon: '💬', title: 'Approvals buried in WhatsApp',           sub: 'Found 3 weeks later. Or never.' },
-  { icon: '💸', title: 'Budget revealed at the end',             sub: '"Why didn\'t you tell me earlier?"' },
-  { icon: '🏗️', title: 'Site visit - client finds out later',   sub: 'They\'re paying. They feel excluded.' },
-  { icon: '😮‍💨', title: 'Project ends with relief',           sub: 'No referral. No repeat. Just relief.' },
-  { icon: '📉', title: 'Referrals: maybe, if they remember you', sub: 'Word of mouth that never reaches a mouth.' },
-];
-const afterData = [
-  { icon: '✓', title: 'Client checks the dashboard - no call needed', sub: 'You keep designing. They stay calm.' },
-  { icon: '✓', title: 'Every approval documented, timestamped',        sub: 'No ambiguity. No disputes. Ever.' },
-  { icon: '✓', title: 'Budget visible from day 1',                     sub: 'No surprises. Just confidence.' },
-  { icon: '✓', title: 'Client sees site photos the same day',          sub: 'They feel included in their own project.' },
-  { icon: '✓', title: 'Project ends with excitement',                  sub: 'Referral sent before handover.' },
-  { icon: '✓', title: 'Referrals: before the project even ends',       sub: 'Because the experience made it inevitable.' },
-];
 
-let contrastMode = 'before';
 
-function movePill(mode) {
-  const wrap = document.getElementById('toggle-wrap');
-  const btn  = document.getElementById(mode === 'before' ? 'tog-before' : 'tog-after');
-  const pill = document.getElementById('tog-pill');
-  const wRect = wrap.getBoundingClientRect();
-  const bRect = btn.getBoundingClientRect();
-  pill.style.left  = (bRect.left - wRect.left - 4) + 'px';
-  pill.style.width = bRect.width + 'px';
-}
 
-function renderContrast(animate) {
-  const grid = document.getElementById('contrast-grid');
-  const data = contrastMode === 'before' ? beforeData : afterData;
-  const cls  = contrastMode === 'before' ? 'bad' : 'good';
-
-  if (animate) {
-    grid.classList.add('switching');
-    setTimeout(() => {
-      grid.classList.remove('switching');
-      grid.innerHTML = data.map((d, i) => `
-        <div class="c-card ${cls}" style="animation-delay:${i * 0.055}s">
-          <span class="c-icon">${d.icon}</span>
-          <div class="c-title">${d.title}</div>
-          <div class="c-sub">${d.sub}</div>
-        </div>
-      `).join('');
-    }, 180);
-  } else {
-    grid.innerHTML = data.map((d, i) => `
-      <div class="c-card ${cls}" style="animation-delay:${i * 0.055}s">
-        <span class="c-icon">${d.icon}</span>
-        <div class="c-title">${d.title}</div>
-        <div class="c-sub">${d.sub}</div>
-      </div>
-    `).join('');
-  }
-}
-
-function toggleContrast(mode) {
-  if (mode === contrastMode) return;
-  contrastMode = mode;
-  document.getElementById('tog-before').className = 'tog-btn' + (mode === 'before' ? ' active' : '');
-  document.getElementById('tog-after').className  = 'tog-btn' + (mode === 'after'  ? ' active' : '');
-  movePill(mode);
-  renderContrast(true);
-}
-
-renderContrast(false);
-/* init pill position after layout */
-requestAnimationFrame(() => movePill('before'));
-
-/* ── CALCULATOR ── */
-function fmt(n) {
-  if (n >= 100) return '₹' + Math.round(n) + 'L';
-  if (n >= 10)  return '₹' + Math.round(n) + 'L';
-  return '₹' + (Math.round(n * 10) / 10) + 'L';
-}
-
-function popVal(id) {
-  const el = document.getElementById(id);
-  el.classList.remove('pop');
-  void el.offsetWidth;
-  el.classList.add('pop');
-}
-
-function bumpLabel(id) {
-  const el = document.getElementById(id);
-  el.classList.remove('bump');
-  void el.offsetWidth;
-  el.classList.add('bump');
-  setTimeout(() => el.classList.remove('bump'), 300);
-}
-
-function calcUpdate(slider) {
-  const p = +document.getElementById('s-proj').value;
-  const v = +document.getElementById('s-val').value;
-  const h = +document.getElementById('s-hrs').value;
-  const r = +document.getElementById('s-ref').value;
-
-  document.getElementById('v-proj').textContent = p;
-  document.getElementById('v-val').textContent  = '₹' + v + 'L';
-  document.getElementById('v-hrs').textContent  = h + ' hrs';
-  document.getElementById('v-ref').textContent  = r + '%';
-
-  if (slider) {
-    const labelMap = { 's-proj':'v-proj', 's-val':'v-val', 's-hrs':'v-hrs', 's-ref':'v-ref' };
-    bumpLabel(labelMap[slider.id]);
-
-    /* update range fill */
-    const min = +slider.min, max = +slider.max, val = +slider.value;
-    const pct = ((val - min) / (max - min)) * 100;
-    slider.style.background =
-      `linear-gradient(to right, rgba(27,79,216,0.6) ${pct}%, rgba(255,255,255,0.12) ${pct}%)`;
-  }
-
-  const currentRefs   = p * r / 100;
-  const potentialRefs = p * 0.6;
-  const lostRefs      = Math.max(0, potentialRefs - currentRefs);
-  const lostPipeline  = lostRefs * v;
-  const hoursYear     = h * 48;
-  const unlocked      = lostRefs * v;
-
-  const newLost   = lostPipeline > 0 ? fmt(lostPipeline) : '₹0';
-  const newHrs    = Math.round(hoursYear) + ' hrs';
-  const newUnlock = unlocked > 0 ? fmt(unlocked) : '₹0';
-
-  if (document.getElementById('r-lost').textContent   !== newLost)   { document.getElementById('r-lost').textContent   = newLost;   popVal('r-lost'); }
-  if (document.getElementById('r-hrs').textContent    !== newHrs)    { document.getElementById('r-hrs').textContent    = newHrs;    popVal('r-hrs'); }
-  if (document.getElementById('r-unlock').textContent !== newUnlock) { document.getElementById('r-unlock').textContent = newUnlock; popVal('r-unlock'); }
-}
-
-/* init range fills */
-['s-proj','s-val','s-hrs','s-ref'].forEach(id => {
-  const s = document.getElementById(id);
-  const pct = ((+s.value - +s.min) / (+s.max - +s.min)) * 100;
-  s.style.background = `linear-gradient(to right, rgba(27,79,216,0.6) ${pct}%, rgba(255,255,255,0.12) ${pct}%)`;
-});
-
-calcUpdate(null);
 
 /* ── SCROLL ANIMATIONS ── */
 const observer = new IntersectionObserver((entries) => {
@@ -2017,19 +1662,7 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.fade-up, .fade-left, .stagger-children').forEach(el => observer.observe(el));
 
-/* outcome items stagger */
-const outcomeObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      document.querySelectorAll('.outcome-item').forEach((item, i) => {
-        setTimeout(() => item.classList.add('visible'), i * 90);
-      });
-      outcomeObs.disconnect();
-    }
-  });
-}, { threshold: 0.2 });
-const ol = document.getElementById('outcome-list');
-if (ol) outcomeObs.observe(ol);
+
 
 /* hero stats - trigger immediately if visible */
 document.querySelectorAll('.fade-up').forEach(el => {
@@ -2056,16 +1689,6 @@ function toggleFaq(btn) {
 document.querySelectorAll('a[href*="mailto"], .nav-cta, .btn-primary').forEach(el => {
   el.addEventListener('click', () => {
     gtag('event', 'cta_click', { event_category: 'engagement', event_label: el.textContent.trim() });
-  });
-});
-/* GA: track contrast toggle */
-document.getElementById('tog-after').addEventListener('click', () => {
-  gtag('event', 'toggle_contrast', { event_category: 'engagement', event_label: 'with_archivault' });
-});
-/* GA: track calculator interaction */
-document.querySelectorAll('input[type=range]').forEach(el => {
-  el.addEventListener('change', () => {
-    gtag('event', 'calculator_used', { event_category: 'engagement', event_label: el.id });
   });
 });
 
@@ -2118,11 +1741,20 @@ function updatePendingCount() {
 
 <!-- archivault-calm-ui -->
 <style>
-.card,.pricing-card,.c-card,.blog-card,.contact-card,.feature-block,.result-card,.testimonial-card,.cta-block,.os-preview{overflow:hidden}
-.card,.pricing-card,.c-card,.blog-card,.contact-card,.feature-block,.result-card,.testimonial-card,.related-card{transition:border-color .18s ease,background-color .18s ease}
-.card:hover,.pricing-card:hover,.c-card:hover,.blog-card:hover,.contact-card:hover,.feature-block:hover,.result-card:hover,.testimonial-card:hover,.related-card:hover{transform:none!important;box-shadow:none!important;border-color:#b9c4d8!important}
+.card, .pricing-card, .blog-card, .contact-card, .feature-block, .testimonial-card, .cta-block, .os-preview{overflow:hidden}
+.card, .pricing-card, .blog-card, .contact-card, .feature-block, .testimonial-card, .related-card{transition:border-color .18s ease,background-color .18s ease}
+.card:hover, .pricing-card:hover, .blog-card:hover, .contact-card:hover, .feature-block:hover, .testimonial-card:hover, .related-card:hover{transform:none!important;box-shadow:none!important;border-color:#b9c4d8!important}
 .nav-cta,.btn-primary,.book-btn{box-shadow:none!important}
 .nav-cta:hover,.btn-primary:hover,.book-btn:hover{box-shadow:none!important;transform:none!important}
+/* product demo: compact type, it is a picture of the app */
+.pd-frame{font-size:12px}
+.pd-frame .pd-tab,.pd-frame .pd-sidebar-item,.pd-frame .pd-sidebar-label,.pd-frame .pd-approval-title,.pd-frame .pd-approval-meta,.pd-frame .pd-item-name,.pd-frame .pd-item-sub,.pd-frame .pd-doc-name,.pd-frame .pd-doc-meta,.pd-frame .pd-doc-section-label,.pd-frame .pd-status-pill,.pd-frame .pd-badge,.pd-frame .pd-tl-item,.pd-frame .pd-card-label{font-size:12px}
+.pd-frame .pd-main-title{font-size:14px}
+.pd-frame .pd-card-val{font-size:18px}
+.pd-frame .pd-body,.pd-frame .pd-main,.pd-frame .pd-approval-row{min-width:0}
+.pd-frame .pd-body{overflow:hidden}
+/* anchor jumps land below the fixed nav */
+#product-demo,#pain,#faq,#pricing,#testimonials,#cta{scroll-margin-top:80px}
 </style>
 </body>
 </html>
