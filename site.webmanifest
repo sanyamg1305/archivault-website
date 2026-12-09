@@ -1,0 +1,13 @@
+{
+  "name": "Archivault",
+  "short_name": "Archivault",
+  "description": "The architect-client relationship OS for architecture and interior design firms in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#2F5BFF",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

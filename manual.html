@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Complete documentation for the Archivault project execution OS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
@@ -30,10 +30,12 @@
   --muted: #6B7A96;
   --dim: #D8DEE9;
   --bg: #FAFAF8;
+  --surface: #FFFFFF;
   --white: #FFFFFF;
   --blue: #2F5BFF;
   --blue-d: #1E4AE6;
   --blue-l: #ECF0FF;
+  --blue-glow: rgba(47, 91, 255, 0.25);
   --green: #15803D;
   --green-l: #F0FDF4;
   --red: #D93636;
@@ -41,13 +43,26 @@
   --serif: 'DM Serif Display', Georgia, serif;
   --sans: 'Google Sans', 'Google Sans Variable', system-ui, sans-serif;
 }
-html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
 
-/* PROGRESS BAR */
+/* SCAN LINE ANIMATION */
+.scan-line {
+  position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(to right, transparent, var(--blue), transparent);
+  opacity: 0.03; z-index: 1000; pointer-events: none;
+  animation: scan 8s linear infinite;
+}
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* SCROLL PROGRESS BAR */
 #scroll-progress {
   position: fixed; top: 0; left: 0; height: 3px; background: var(--blue); z-index: 101; width: 0%;
   transition: width 0.1s ease;
+  box-shadow: 0 0 8px var(--blue-glow);
 }
 
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,248,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--dim)}
@@ -61,8 +76,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;d
 }
 .nav-link:hover::after { width: 80%; left: 10%; }
 .nav-link:hover{color:var(--blue);background:var(--blue-l)}
-.nav-cta{font-size:13px;font-weight:500;padding:8px 20px;background:var(--blue);color:#fff;border:none;border-radius:6px;cursor:pointer;text-decoration:none;transition:background 0.2s, transform 0.15s}
-.nav-cta:hover{background:var(--blue-d);transform:translateY(-1px)}
+.nav-cta{font-size:13px;font-weight:500;padding:8px 20px;background:var(--blue);color:#fff;border:none;border-radius:6px;cursor:pointer;text-decoration:none;transition:background 0.2s, transform 0.15s;box-shadow: 0 4px 14px rgba(47, 91, 255, 0.2)}
+.nav-cta:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow: 0 6px 20px rgba(47, 91, 255, 0.4)}
 
 /* HERO */
 .hero{padding:140px 48px 40px;max-width:1100px;margin:0 auto;text-align:center}
@@ -73,7 +88,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;d
 /* SEARCH & TABS CONTAINER */
 .search-controls { max-width: 1000px; margin: 0 auto 40px; padding: 0 48px; }
 .search-box { position: relative; margin-bottom: 32px; }
-.search-box input { width: 100%; padding: 16px 20px 16px 48px; font-size: 16px; font-family: var(--sans); border: 1px solid var(--dim); border-radius: 12px; background: var(--white); color: var(--ink); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.search-box input { width: 100%; padding: 16px 20px 16px 48px; font-size: 16px; font-family: var(--sans); border: 1px solid var(--dim); border-radius: 12px; background: var(--surface); color: var(--ink); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
 .search-box input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-l); }
 .search-box svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); fill: var(--muted); width: 18px; height: 18px; }
 .clear-search { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 500; display: none; }
@@ -113,6 +128,22 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;d
   border-radius: 8px;
   z-index: 1;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px var(--blue-glow);
+}
+
+/* TERMINAL TRIGGER */
+.terminal-toggle-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 24px; padding: 10px 20px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--dim);
+  color: var(--blue); font-family: Courier, monospace; font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.terminal-toggle-btn:hover {
+  background: var(--blue-l); border-color: var(--blue);
+  color: var(--blue-d); box-shadow: 0 4px 15px var(--blue-glow);
+  transform: translateY(-1px);
 }
 
 /* MAIN CONTENT LAYOUT */
@@ -131,7 +162,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;d
 .manual-section.active-tab { display: block; }
 .manual-section h2 { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 24px; border-bottom: 1px solid var(--dim); padding-bottom: 12px; }
 .manual-section h3 { font-family: var(--serif); font-size: 20px; color: var(--ink); margin-top: 36px; margin-bottom: 16px; }
-.manual-section p { font-size: 15px; color: var(--ink2); margin-bottom: 16px; font-weight: 300; }
+.manual-section p { font-size: 15.5px; color: var(--ink2); margin-bottom: 16px; font-weight: 300; }
 
 /* ANIMATED REVEAL & HIGHLIGHT */
 .reveal {
@@ -145,46 +176,56 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:60px;d
 }
 
 .highlight {
-  background-color: rgba(47, 91, 255, 0.18);
+  background-color: rgba(47, 91, 255, 0.15);
   border-radius: 2px;
   padding: 0 2px;
   animation: pulseHighlight 1s infinite alternate;
 }
 @keyframes pulseHighlight {
-  from { background-color: rgba(47, 91, 255, 0.12); }
-  to { background-color: rgba(47, 91, 255, 0.28); }
+  from { background-color: rgba(47, 91, 255, 0.1); }
+  to { background-color: rgba(47, 91, 255, 0.25); }
 }
 
 /* COMPONENT STYLES */
-.alert-box { background: var(--blue-l); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 18px 20px; margin: 24px 0; font-size: 14.5px; color: var(--ink2); box-shadow: 0 4px 12px rgba(47, 91, 255, 0.03); }
+.alert-box { background: var(--blue-l); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 18px 20px; margin: 24px 0; font-size: 14.5px; color: var(--ink2); }
 .alert-box strong { color: var(--blue); }
 
 .grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
-.card { background: var(--white); border: 1px solid var(--dim); border-radius: 12px; padding: 24px; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; }
-.card:hover { transform: translateY(-4px) scale(1.005); box-shadow: 0 16px 32px rgba(47, 91, 255, 0.08); border-color: var(--blue); }
+.card {
+  position: relative; background: var(--surface); border: 1px solid var(--dim); border-radius: 12px;
+  padding: 24px; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(300px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(47, 91, 255, 0.06), transparent 80%);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
+.card:hover { transform: translateY(-4px); border-color: rgba(47, 91, 255, 0.3); box-shadow: 0 12px 30px rgba(47,91,255,0.04); }
 .card-icon { font-size: 24px; margin-bottom: 12px; }
 .card h4 { font-family: var(--serif); font-size: 17px; margin-bottom: 8px; color: var(--ink); }
 .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 0; }
 
-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; background: var(--white); border: 1px solid var(--dim); border-radius: 8px; overflow: hidden; }
-th, td { padding: 12px 18px; text-align: left; border-bottom: 1px solid var(--dim); }
-th { background: #f0f0ee; font-weight: 600; color: var(--ink); }
+table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; background: var(--surface); border: 1px solid var(--dim); border-radius: 8px; overflow: hidden; }
+th, td { padding: 12px 18px; text-align: left; border-bottom: 1px solid var(--dim); color: var(--ink2); }
+th { background: #f0f0ee; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--dim); }
 tr:last-child td { border-bottom: none; }
 
-ol, ul { margin-left: 24px; margin-bottom: 16px; font-size: 15px; color: var(--ink2); font-weight: 300; }
+ol, ul { margin-left: 24px; margin-bottom: 16px; font-size: 15.5px; color: var(--ink2); font-weight: 300; }
 li { margin-bottom: 8px; }
 li::marker { color: var(--blue); }
 
 .workflow-step { position: relative; padding-left: 36px; margin-bottom: 28px; }
-.workflow-step::before { content: attr(data-step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: transform 0.25s ease; }
+.workflow-step::before { content: attr(data-step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: transform 0.25s ease; box-shadow: 0 0 6px var(--blue-glow); }
 .workflow-step:hover::before { transform: scale(1.15); }
 .workflow-step h4 { font-size: 15.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
 .workflow-step p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
 
 /* FAQ ACCORDION */
 .accordion { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
-.accordion-item { background: var(--white); border: 1px solid var(--dim); border-radius: 8px; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; }
-.accordion-item:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(15, 15, 16, 0.02); }
+.accordion-item { background: var(--surface); border: 1px solid var(--dim); border-radius: 8px; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; }
+.accordion-item:hover { border-color: rgba(47, 91, 255, 0.3); box-shadow: 0 4px 16px rgba(0,0,0,0.02); }
 .accordion-header { padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: var(--serif); font-size: 16.5px; color: var(--ink); font-weight: 500; user-select: none; }
 .accordion-icon { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-size: 12px; color: var(--muted); }
 .accordion-content { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-size: 14.5px; color: var(--muted); font-weight: 300; border-top: 1px solid transparent; }
@@ -192,8 +233,40 @@ li::marker { color: var(--blue); }
 .accordion-item.active .accordion-icon { transform: rotate(90deg); color: var(--blue); }
 .accordion-item.active .accordion-content { padding: 16px 24px; max-height: 300px; border-top-color: var(--dim); }
 
+/* TERMINAL WORKSPACE */
+#terminal-overlay {
+  display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: #060608; z-index: 9999; font-family: 'Courier New', Courier, monospace;
+  color: #a0a8cf; padding: 40px; overflow-y: auto; box-sizing: border-box;
+}
+.terminal-container { max-width: 900px; margin: 0 auto; }
+.terminal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #1a1a24; padding-bottom: 12px; margin-bottom: 20px;
+  color: var(--blue); font-weight: bold; font-size: 14px;
+}
+.terminal-body { font-size: 15px; line-height: 1.5; }
+.terminal-line { margin-bottom: 8px; white-space: pre-wrap; }
+.terminal-input-line { display: flex; align-items: center; margin-top: 16px; }
+.terminal-prompt { color: var(--blue); font-weight: bold; margin-right: 10px; }
+.terminal-input {
+  background: transparent; border: none; color: #fff; outline: none;
+  font-family: 'Courier New', Courier, monospace; font-size: 15px; flex: 1;
+}
+.terminal-output-command { color: #fff; font-weight: bold; }
+.terminal-output-success { color: #52a8ff; }
+.terminal-output-error { color: #ff5252; }
+
+/* GLOSSARY DL */
+.glossary-dl {
+  font-size:14.5px; color:var(--ink2); font-weight:300; line-height:1.6;
+  display:grid; grid-template-columns:180px 1fr; gap:16px 24px;
+  background:var(--surface); padding:24px; border:1px solid var(--dim); border-radius:12px;
+}
+.glossary-dt { font-weight: 600; color: var(--ink); }
+
 /* FOOTER & MEDIA */
-footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);background:var(--bg)}
 .footer-logo{font-family:var(--serif);font-size:15px;color:var(--ink)}
 
 @media(max-width:860px){
@@ -208,13 +281,41 @@ footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-co
   .nav-link { display: none; }
   .nav-cta { padding: 8px 14px; font-size: 12px; }
   footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
+  #terminal-overlay { padding: 16px; }
 }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
+<!-- archivault-seo:start -->
+<!-- SEO / AEO / GEO: schema.org graph, social cards, canonical signals -->
+<meta name="theme-color" content="#2F5BFF">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="alternate" hreflang="en-IN" href="https://archivault.in/manual">
+<link rel="alternate" hreflang="x-default" href="https://archivault.in/manual">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Archivault Help Center &amp; User Manuals">
+<meta property="og:site_name" content="Archivault">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:site" content="@archivault_in">
+<meta name="twitter:image" content="https://archivault.in/og-image.png">
+<meta name="twitter:image:alt" content="Archivault Help Center &amp; User Manuals">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://archivault.in/#organization","name":"Archivault","alternateName":"Archivault by Aashiyana Build Pro Mart","url":"https://archivault.in/","logo":{"@type":"ImageObject","@id":"https://archivault.in/#logo","url":"https://archivault.in/logo.svg","contentUrl":"https://archivault.in/logo.svg","width":512,"height":512,"caption":"Archivault"},"image":{"@id":"https://archivault.in/#logo"},"description":"Archivault is the architect-client relationship operating system for architecture and interior design firms in India: client portal, documented approvals, material and budget tracking, design version control and site logs.","slogan":"The Architect-Client Relationship OS","email":"hello@archivault.in","telephone":"+91-9082525482","foundingLocation":{"@type":"Place","name":"India"},"areaServed":{"@type":"Country","name":"India"},"knowsLanguage":"en-IN","parentOrganization":{"@type":"Organization","name":"Aashiyana Build Pro Mart"},"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"hello@archivault.in","telephone":"+91-9082525482","areaServed":"IN","availableLanguage":["en","hi"]},{"@type":"ContactPoint","contactType":"customer support","email":"hello@archivault.in","areaServed":"IN"}],"sameAs":["https://twitter.com/archivault_in"]},{"@type":"WebSite","@id":"https://archivault.in/#website","url":"https://archivault.in/","name":"Archivault","description":"The architect-client relationship operating system for Indian design firms.","publisher":{"@id":"https://archivault.in/#organization"},"inLanguage":"en-IN"},{"@type":"CollectionPage","@id":"https://archivault.in/manual#webpage","url":"https://archivault.in/manual","name":"Archivault Help Center & User Manuals","description":"Complete documentation and user manuals for Archivault. Learn how to configure and use the Admin Portal, Team Portal, Vendor Portal, and Trades execution workflow.","isPartOf":{"@id":"https://archivault.in/#website"},"about":{"@id":"https://archivault.in/#organization"},"inLanguage":"en-IN","primaryImageOfPage":"https://archivault.in/og-image.png","dateModified":"2026-12-09","breadcrumb":{"@id":"https://archivault.in/manual#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://archivault.in/manual#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{"@id":"https://archivault.in/","@type":"WebPage","url":"https://archivault.in/"}},{"@type":"ListItem","position":2,"name":"Manuals","item":{"@id":"https://archivault.in/manual#webpage","@type":"WebPage","url":"https://archivault.in/manual"}}]}]}</script>
+<!-- archivault-seo:end -->
+<style id="crumbs-style">
+.crumbs{position:static;height:auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Space Mono',Courier,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;line-height:1.4}
+.crumbs a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.crumbs a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.crumbs .crumb-sep{color:var(--dim);font-size:10px}
+.crumbs [aria-current]{color:var(--ink2);max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .crumbs,.support-header .crumbs{justify-content:center}
+@media(max-width:768px){.crumbs{font-size:10px;gap:6px}}
+</style>
 </head>
 <body>
+<div class="scan-line"></div>
 <div id="scroll-progress"></div>
 
 <nav>
@@ -231,12 +332,19 @@ footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-co
 </nav>
 
 <div class="hero">
-  <p class="kicker">Help Center</p>
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Manuals</span></div>
+    <p class="kicker">Help Center</p>
   <h1>Archivault User Manuals</h1>
   <p>Learn how to configure, run, and execute projects efficiently on Archivault. Organize everything room-by-room and keep all records connected.</p>
 </div>
 
 <div class="search-controls">
+  <div style="text-align: center;">
+    <button class="terminal-toggle-btn" onclick="openTerminal()">
+      <span>&gt;_ Launch OS Terminal</span>
+    </button>
+  </div>
+
   <div class="search-box">
     <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
     <input type="text" id="search-input" placeholder="Search across all manuals (e.g., 'white-label', 'site log', 'approval')..." onkeyup="performSearch()">
@@ -270,18 +378,18 @@ footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-co
       <p>Archivault is a SaaS operating system for architecture and interior design firms. It replaces the scattered mix of WhatsApp chats, phone calls, Excel trackers, Google Drive folders, and memory-based decisions with a single, structured source of truth for every project.</p>
       
       <div class="alert-box">
-        <strong>Core Philosophy:</strong> Everything in Archivault is organized room-by-room. This creates total traceability — from the top-level project down to exactly which vendor supplied which material.
+        <strong>Core Philosophy:</strong> Everything in Archivault is organized room-by-room. This creates total traceability - from the top-level project down to exactly which vendor supplied which material.
       </div>
       
       <h3>The Project Backbone</h3>
       <p>All data in Archivault follows a strict structural hierarchy:</p>
       <ol>
-        <li><strong>Firm</strong> — Your company's account.</li>
-        <li><strong>Architect</strong> — The main user running projects.</li>
-        <li><strong>Project</strong> — A single client job.</li>
-        <li><strong>Rooms</strong> — The physical spaces inside a project (e.g., Living Room, Kitchen).</li>
-        <li><strong>Materials</strong> — The items specified for each room.</li>
-        <li><strong>Approval Status</strong> — The state of each design or material decision.</li>
+        <li><strong>Firm</strong> - Your company's account.</li>
+        <li><strong>Architect</strong> - The main user running projects.</li>
+        <li><strong>Project</strong> - A single client job.</li>
+        <li><strong>Rooms</strong> - The physical spaces inside a project (e.g., Living Room, Kitchen).</li>
+        <li><strong>Materials</strong> - The items specified for each room.</li>
+        <li><strong>Approval Status</strong> - The state of each design or material decision.</li>
       </ol>
       
       <h3>Four Core Roles</h3>
@@ -562,31 +670,48 @@ footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-co
       </div>
 
       <h3>Glossary</h3>
-      <dl style="font-size:14.5px;color:var(--ink2);font-weight:300;line-height:1.6;display:grid;grid-template-columns:180px 1fr;gap:16px 24px;background:var(--white);padding:24px;border:1px solid var(--dim);border-radius:12px">
-        <dt style="font-weight:600;color:var(--ink)">Project</dt>
+      <dl class="glossary-dl">
+        <dt class="glossary-dt">Project</dt>
         <dd>A single client job containing rooms, materials, designs, budget trackers, and site logs.</dd>
         
-        <dt style="font-weight:600;color:var(--ink)">Room</dt>
+        <dt class="glossary-dt">Room</dt>
         <dd>The primary workspace organizing unit inside a project (e.g., Living Room, Bedroom).</dd>
         
-        <dt style="font-weight:600;color:var(--ink)">Material</dt>
+        <dt class="glossary-dt">Material</dt>
         <dd>An item specified within a room (furniture, tiles, lighting) tracking cost, vendor, and status.</dd>
         
-        <dt style="font-weight:600;color:var(--ink)">Version History</dt>
+        <dt class="glossary-dt">Version History</dt>
         <dd>The stack of uploads for a single drawing or render, showing who changed what and when.</dd>
         
-        <dt style="font-weight:600;color:var(--ink)">Site Log</dt>
+        <dt class="glossary-dt">Site Log</dt>
         <dd>A progress update, photo, or report generated during a site visit to document work done.</dd>
         
-        <dt style="font-weight:600;color:var(--ink)">Vendor Database</dt>
+        <dt class="glossary-dt">Vendor Database</dt>
         <dd>A firm-wide repository storing details, lead times, and rating criteria of trusted suppliers.</dd>
         
-        <dt style="font-weight:600;color:var(--ink)">Approval Status</dt>
+        <dt class="glossary-dt">Approval Status</dt>
         <dd>The decision state of a design or material (Pending, Approved, Rejected, Revision requested).</dd>
       </dl>
     </section>
 
   </main>
+</div>
+
+<!-- HIGH-TECH OS TERMINAL CONSOLE -->
+<div id="terminal-overlay">
+  <div class="terminal-container">
+    <div class="terminal-header">
+      <span>ARCHIVAULT(R) OPERATING SYSTEM TERMINAL</span>
+      <span style="cursor:pointer; color:#ff5252;" onclick="closeTerminal()">[CLOSE X]</span>
+    </div>
+    <div class="terminal-body" id="terminal-output">
+      <!-- Boot sequence or logs go here -->
+    </div>
+    <div class="terminal-input-line">
+      <span class="terminal-prompt">archivault-os:~$</span>
+      <input type="text" id="terminal-input" class="terminal-input" placeholder="Type a command (e.g. 'help')..." autofocus>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -606,6 +731,17 @@ footer{border-top:1px solid var(--dim);padding:28px 48px;display:flex;justify-co
 </footer>
 
 <script>
+// Mouse Move Card Spotlight Interaction
+document.addEventListener('mousemove', e => {
+  document.querySelectorAll('.card').forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+
 // Scroll Progress Indicator
 window.addEventListener('scroll', () => {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -784,11 +920,6 @@ function clearHighlights(element = document.body) {
   });
 }
 
-function clearSearch() {
-  document.getElementById('search-input').value = '';
-  performSearch();
-}
-
 // Accordion Toggle
 function toggleAccordion(header) {
   const item = header.parentNode;
@@ -817,6 +948,193 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.05 });
 
+// TERMINAL INTERPRETER CODE
+const terminalOutput = document.getElementById('terminal-output');
+const terminalInput = document.getElementById('terminal-input');
+const terminalOverlay = document.getElementById('terminal-overlay');
+
+let bootCompleted = false;
+
+function openTerminal() {
+  terminalOverlay.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  terminalInput.focus();
+  if (!bootCompleted) {
+    runBootSequence();
+  }
+}
+
+function closeTerminal() {
+  terminalOverlay.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+function runBootSequence() {
+  bootCompleted = true;
+  terminalOutput.innerHTML = '';
+  const lines = [
+    "ARCHIVAULT(R) CORE OPERATING SYSTEM [Version 2.8.4]",
+    "Initializing secure local handshake...",
+    "Loading Admin database modules... [OK]",
+    "Accessing Architect permissions... [OK]",
+    "Loading Client validation parameters... [OK]",
+    "Syncing room-by-room storage arrays... [OK]",
+    "System checks complete. Welcome to the Archivault Help Terminal.",
+    "Type 'help' to display a list of valid commands."
+  ];
+
+  let currentLine = 0;
+  function printNextLine() {
+    if (currentLine < lines.length) {
+      printTerminalLine(lines[currentLine]);
+      currentLine++;
+      setTimeout(printNextLine, 100);
+    }
+  }
+  printNextLine();
+}
+
+function printTerminalLine(text, className = '') {
+  const line = document.createElement('div');
+  line.className = 'terminal-line ' + className;
+  line.textContent = text;
+  terminalOutput.appendChild(line);
+  terminalOverlay.scrollTop = terminalOverlay.scrollHeight;
+}
+
+terminalInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const command = terminalInput.value.trim();
+    terminalInput.value = '';
+    
+    if (command === '') return;
+    
+    printTerminalLine(`archivault-os:~$ ${command}`, 'terminal-output-command');
+    interpretCommand(command);
+  } else if (e.key === 'Escape') {
+    closeTerminal();
+  }
+});
+
+function interpretCommand(cmdText) {
+  const parts = cmdText.toLowerCase().split(' ');
+  const primary = parts[0];
+  const argument = parts.slice(1).join(' ');
+
+  switch (primary) {
+    case 'help':
+      printTerminalLine("Available OS Console Commands:", 'terminal-output-success');
+      printTerminalLine("  help               - Shows this diagnostic summary.");
+      printTerminalLine("  admin              - Displays core settings and white-label parameters.");
+      printTerminalLine("  team               - Displays site progress log and design control manual.");
+      printTerminalLine("  vendor             - Displays vendor database categories and lead times.");
+      printTerminalLine("  trades             - Displays scopes of contractor permissions.");
+      printTerminalLine("  workflows          - Details the five everyday operating flows.");
+      printTerminalLine("  search <query>     - Performs a dynamic query search across all roles.");
+      printTerminalLine("  clear              - Wipes the console terminal workspace.");
+      printTerminalLine("  gui                - Closes terminal and returns to standard layout.");
+      break;
+    case 'admin':
+      printTerminalLine("--- ADMIN USER MANUAL KEY INFO ---", 'terminal-output-success');
+      printTerminalLine("1. Firm Settings: Set name, brand logo, and primary hex colors under Admin Console.");
+      printTerminalLine("2. White-Label Subdomain: Customize your domains (e.g. portal.yourstudio.com) to mask Archivault headers.");
+      printTerminalLine("3. Permissions: Admins maintain subscription billing, firm preferences, defaults, and user invitations.");
+      break;
+    case 'team':
+      printTerminalLine("--- TEAM PORTAL KEY INFO ---", 'terminal-output-success');
+      printTerminalLine("1. Site Logs: Upload progress photos, delays, and conditions directly under Site Execution.");
+      printTerminalLine("2. Design Control: Track stacked drawing versions (v1, v2, v3) without overwriting active sheets.");
+      printTerminalLine("3. Built-in Chat: Use project-centric chat lines to replace scattered client WhatsApp chats.");
+      break;
+    case 'vendor':
+      printTerminalLine("--- VENDOR PORTAL KEY INFO ---", 'terminal-output-success');
+      printTerminalLine("1. DB Profile: Stores categories (Plumbing, Furniture, Lighting), phone info, ratings, and lead times.");
+      printTerminalLine("2. Material Connection: Linking a supplier to a room material lets the site team check delivery coordinates instantly.");
+      break;
+    case 'trades':
+      printTerminalLine("--- TRADES PORTAL KEY INFO ---", 'terminal-output-success');
+      printTerminalLine("1. Visibility: Trades only view rooms, designs, and materials assigned to them. Budget totals remain hidden.");
+      printTerminalLine("2. Materials: Update statuses (Pending, Approved, Rejected) based on installation states.");
+      printTerminalLine("3. Execution Check: Verify drawing version status (Approved) before commencing construction.");
+      break;
+    case 'workflows':
+      printTerminalLine("--- THE 5 EVERYDAY WORKFLOWS ---", 'terminal-output-success');
+      printTerminalLine("Step 1. Project Setup: Create -> Define Rooms -> Assign Team & Set Budget boundaries.");
+      printTerminalLine("Step 2. Material Flow: Specify -> Assign Supplier -> Client approves/requests revisions.");
+      printTerminalLine("Step 3. Design Flow: Upload -> Stack version -> Client signs off -> Trades execute.");
+      printTerminalLine("Step 4. Budget Flow: Allocation boundary -> Material cost assignment -> Realtime margin tracker.");
+      printTerminalLine("Step 5. Execution Flow: Site visits -> Log photos & observations -> Dashboard update.");
+      break;
+    case 'clear':
+      terminalOutput.innerHTML = '';
+      break;
+    case 'gui':
+      closeTerminal();
+      break;
+    case 'search':
+      if (!argument) {
+        printTerminalLine("Error: Query term required. Usage: search <query>", 'terminal-output-error');
+      } else {
+        performTerminalSearch(argument);
+      }
+      break;
+    default:
+      printTerminalLine(`Unknown command: "${primary}". Type "help" to view diagnostic commands.`, 'terminal-output-error');
+  }
+}
+
+function performTerminalSearch(query) {
+  const sections = document.querySelectorAll('.manual-section');
+  let matchCount = 0;
+  
+  printTerminalLine(`Querying databases for: "${query}"...`, 'terminal-output-success');
+  
+  sections.forEach(sec => {
+    const textContent = sec.textContent.toLowerCase();
+    if (textContent.includes(query)) {
+      matchCount++;
+      const title = sec.querySelector('h2').textContent;
+      printTerminalLine(`Match found in [${title}]`, 'terminal-output-success');
+      
+      // Extract brief snippets containing keyword
+      const paragraphs = sec.querySelectorAll('p, li');
+      paragraphs.forEach(p => {
+        const text = p.textContent;
+        const idx = text.toLowerCase().indexOf(query);
+        if (idx >= 0) {
+          const start = Math.max(0, idx - 40);
+          const end = Math.min(text.length, idx + query.length + 40);
+          const snippet = "..." + text.substring(start, end).replace(/\n/g, ' ').trim() + "...";
+          printTerminalLine(`  > ${snippet}`);
+        }
+      });
+    }
+  });
+
+  if (matchCount === 0) {
+    printTerminalLine("No matching database logs found.", 'terminal-output-error');
+  } else {
+    printTerminalLine(`Search execution finished. ${matchCount} sections matched.`, 'terminal-output-success');
+  }
+}
+
+// Global Keyboard Shortcut for Terminal [Ctrl + `]
+window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === '`') {
+    e.preventDefault();
+    if (terminalOverlay.style.display === 'block') {
+      closeTerminal();
+    } else {
+      openTerminal();
+    }
+  }
+});
+
+function clearSearch() {
+  document.getElementById('search-input').value = '';
+  performSearch();
+}
+
 // Init & Resize Listener
 window.onload = () => {
   switchTab('all');
@@ -836,5 +1154,80 @@ window.addEventListener('resize', () => {
   }
 });
 </script>
+
+<!-- FUTURISTIC INTERACTIVE OVERLAYS & CONTROLS -->
+<div id="scroll-progress" style="position: fixed; top: 0; left: 0; height: 3px; background: var(--blue); z-index: 10001; width: 0%; transition: width 0.1s ease; box-shadow: 0 0 8px var(--blue-glow);"></div>
+<div class="scan-line" style="position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(to right, transparent, var(--blue), transparent); opacity: 0.03; z-index: 10000; pointer-events: none; animation: scan 8s linear infinite;"></div>
+
+<style>
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+/* Mouse spotlight/shine support for light mode */
+.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.card::before, .pricing-card::before, .c-card::before, .blog-card::before, .contact-card::before, .feature-block::before, .result-card::before, .testimonial-card::before, .cta-block::before, .os-preview::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(300px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(47, 91, 255, 0.06), transparent 80%);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1;
+}
+.card:hover::before, .pricing-card:hover::before, .c-card:hover::before, .blog-card:hover::before, .contact-card:hover::before, .feature-block:hover::before, .result-card:hover::before, .testimonial-card:hover::before, .cta-block:hover::before, .os-preview:hover::before {
+  opacity: 1;
+}
+.card > *, .pricing-card > *, .c-card > *, .blog-card > *, .contact-card > *, .feature-block > *, .result-card > *, .testimonial-card > *, .cta-block > *, .os-preview > * {
+  position: relative;
+  z-index: 2;
+}
+/* Futuristic card hover enhancements */
+.card:hover, .pricing-card:hover, .c-card:hover, .blog-card:hover, .contact-card:hover, .feature-block:hover, .result-card:hover, .os-preview:hover {
+  transform: translateY(-4px);
+  border-color: rgba(47, 91, 255, 0.25) !important;
+  box-shadow: 0 12px 30px rgba(47, 91, 255, 0.05) !important;
+}
+.nav-cta, .btn-primary, .book-btn {
+  box-shadow: 0 4px 14px rgba(47, 91, 255, 0.18);
+  transition: all 0.25s ease !important;
+}
+.nav-cta:hover, .btn-primary:hover, .book-btn:hover {
+  box-shadow: 0 6px 20px rgba(47, 91, 255, 0.35) !important;
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Futuristic Monospaced typography overrides */
+.hero-kicker, .section-kicker, .kicker, .tag, .pricing-badge, .os-title, .os-tab, .os-status-badge, .fc-label, .meta, .hero-stat .lbl, .pricing-freq {
+  font-family: 'Space Mono', Courier, monospace !important;
+  text-transform: uppercase;
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+}
+.hero-stat .lbl { text-transform: none; font-size: 12px !important; letter-spacing: 0.02em !important; }
+</style>
+
+<script>
+// Mouse Move Spotlight Interaction
+document.addEventListener('mousemove', e => {
+  document.querySelectorAll('.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview').forEach(item => {
+    const rect = item.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    item.style.setProperty('--mouse-x', `${x}px`);
+    item.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+
+// Scroll Progress Bar
+window.addEventListener('scroll', () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = window.scrollY;
+  const progressWidth = scrollable > 0 ? (scrolled / scrollable) * 100 : 0;
+  const progressEl = document.getElementById('scroll-progress');
+  if (progressEl) progressEl.style.width = progressWidth + '%';
+});
+</script>
+
 </body>
 </html>

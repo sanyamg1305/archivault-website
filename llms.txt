@@ -1,0 +1,44 @@
+# Archivault
+
+> Archivault is the architect-client relationship operating system for architecture and interior design firms in India. It replaces scattered WhatsApp threads, phone calls, Excel trackers and Drive folders with one client portal: documented approvals, visible budgets, design version control, vendor and material management, and site execution logs. Brand: Archivault, a product of Aashiyana Build Pro Mart. Website: https://archivault.in
+
+## Key facts
+
+- Product: Archivault, a web application (SaaS). No app to download; clients open a link in any browser.
+- Category: client portal and project management software for architecture and interior design firms.
+- Market: India. Content and pricing are written for Indian studios.
+- Roles in the product: Admin / Architect, Team Member, Vendor, Trades, and Client (read-only portal access).
+- Core features: branded client portal, documented approval workflow, material and vendor management, budget dashboard with client visibility, design version control, site progress logs with photos, full audit trail.
+- Pricing: Starter ₹7,999 per month per firm, up to 40 active users, all core features. Enterprise ₹14,999 per month per firm, unlimited active users and white-label on a custom subdomain. Month to month, no setup fee, cancel anytime.
+- Onboarding: most firms go live with their first project in 1 to 2 days, with guided setup.
+- Contact: hello@archivault.in, +91 90825 25482.
+- Logo: https://archivault.in/logo.svg
+
+## Main pages
+
+- [Home](https://archivault.in/): what Archivault is, how it works, outcomes, pricing summary, FAQ.
+- [Features](https://archivault.in/features): full feature list - client portal, approvals, materials, budget, version control, site logs, audit trail.
+- [Pricing](https://archivault.in/pricing): Starter and Enterprise plans, billing questions, white-label details.
+- [For Architects](https://archivault.in/for-architects): how architecture firms use Archivault across multiple projects.
+- [For Interior Designers](https://archivault.in/for-interior-designers): how interior design studios handle hundreds of material and design decisions.
+- [Manuals](https://archivault.in/manual): user manuals for Admin, Team Portal, Vendor Portal and Trades workflows.
+- [Support and FAQ](https://archivault.in/support): answers about accounts, projects, approvals, budget, portal access and data security.
+- [Contact](https://archivault.in/contact): book a demo or reach the team.
+
+## Guides
+
+- [Why architecture clients don't refer you](https://archivault.in/blog/why-architecture-clients-dont-refer)
+- [The architect-client communication problem in India](https://archivault.in/blog/architect-client-communication-india)
+- [Budget transparency in architecture projects](https://archivault.in/blog/budget-transparency-architecture-projects)
+- [Why every architecture firm in India needs a client portal](https://archivault.in/blog/client-portal-architects-india)
+- [How to grow your architecture firm in India](https://archivault.in/blog/grow-architecture-firm-india)
+- [WhatsApp vs a client portal for architects](https://archivault.in/blog/whatsapp-vs-client-portal-architects)
+- [Architecture firm software in India: what to look for](https://archivault.in/blog/architecture-firm-software-india)
+- [Managing multiple architecture projects](https://archivault.in/blog/manage-multiple-architecture-projects)
+- [Interior design client management in India](https://archivault.in/blog/interior-design-client-management-india)
+
+## Optional
+
+- [Privacy policy](https://archivault.in/privacy)
+- [Terms of service](https://archivault.in/terms)
+- [Sitemap](https://archivault.in/sitemap.xml)

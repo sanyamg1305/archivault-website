@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
@@ -17,14 +17,24 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink: #0F0F10;--ink2:#1E2D45;--muted:#6B7A96;--dim:#D8DEE9;--bg:#FAFAF8;
-  --white:#FFFFFF;--blue: #2F5BFF;--blue-d: #1E4AE6;--blue-l: #ECF0FF;--blue-ll:#F0F4FE;
-  --green:#16A34A;--green-l:#F0FDF4;--amber:#D97706;--amber-l:#FFFBEB;
-  --serif:'DM Serif Display',Georgia,serif;--sans:'Google Sans', 'Google Sans Variable', system-ui,sans-serif;
-  --shadow-sm:0 1px 4px rgba(11,18,32,0.06);
-  --shadow:0 4px 20px rgba(11,18,32,0.08);
-  --shadow-lg:0 12px 48px rgba(11,18,32,0.12);
-  --radius:12px;--radius-sm:8px;--radius-xs:6px
+  --ink: #0F0F10;
+  --ink2: #1E2D45;
+  --muted: #6B7A96;
+  --dim: #D8DEE9;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --blue: #2F5BFF;
+  --blue-d: #1E4AE6;
+  --blue-l: #ECF0FF;
+  --green: #15803D;
+  --green-l: #F0FDF4;
+  --red: #D93636;
+  --red-l: #FEF2F2;
+  --amber: #B45309;
+  --amber-l: #FFFBEB;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Google Sans', 'Google Sans Variable', system-ui, sans-serif;
+  --blue-glow: rgba(47, 91, 255, 0.25);
 }
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;min-height:100vh}
@@ -37,7 +47,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1
   position:fixed;top:0;left:0;right:0;z-index:100;height:60px;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 40px;
-  background:rgba(250,250,248,0.92);backdrop-filter:blur(14px);
+  background:rgba(250, 250, 248, 0.92);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--dim)
 }
 .topbar-logo{font-family:var(--serif);font-size:19px;letter-spacing:0.04em;color:var(--ink);text-decoration:none}
@@ -296,7 +306,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 <main>
 
 <!-- ═══════════════════════════════════════════════════
-     STEP 1 — Studio Profile
+     STEP 1  -  Studio Profile
 ════════════════════════════════════════════════════ -->
 <div class="step active" id="step-1">
   <div class="step-tag"><span class="step-tag-dot"></span>Studio Profile</div>
@@ -453,7 +463,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
     <label class="form-label" for="city">
       <span class="form-label-num">6</span>Where are you based?
     </label>
-    <input class="form-input" type="text" id="city" placeholder="City, State — India">
+    <input class="form-input" type="text" id="city" placeholder="City, State  -  India">
   </div>
 
   <div class="btn-row">
@@ -462,7 +472,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 </div>
 
 <!-- ═══════════════════════════════════════════════════
-     STEP 2 — How You Work Today
+     STEP 2  -  How You Work Today
 ════════════════════════════════════════════════════ -->
 <div class="step" id="step-2">
   <div class="step-tag"><span class="step-tag-dot"></span>How You Work Today</div>
@@ -599,7 +609,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 </div>
 
 <!-- ═══════════════════════════════════════════════════
-     STEP 3 — White Labelling
+     STEP 3  -  White Labelling
 ════════════════════════════════════════════════════ -->
 <div class="step" id="step-3">
   <div class="step-tag"><span class="step-tag-dot"></span>White Labelling</div>
@@ -710,7 +720,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 </div>
 
 <!-- ═══════════════════════════════════════════════════
-     STEP 4 — Feature Walkthrough
+     STEP 4  -  Feature Walkthrough
 ════════════════════════════════════════════════════ -->
 <div class="step" id="step-4">
   <div class="step-tag"><span class="step-tag-dot"></span>What's Included</div>
@@ -823,7 +833,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 </div>
 
 <!-- ═══════════════════════════════════════════════════
-     STEP 5 — Customisation Picks
+     STEP 5  -  Customisation Picks
 ════════════════════════════════════════════════════ -->
 <div class="step" id="step-5">
   <div class="step-tag"><span class="step-tag-dot"></span>Customisation Requests</div>
@@ -1033,7 +1043,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 </div>
 
 <!-- ═══════════════════════════════════════════════════
-     STEP 6 — Go-live Timeline
+     STEP 6  -  Go-live Timeline
 ════════════════════════════════════════════════════ -->
 <div class="step" id="step-6">
   <div class="step-tag"><span class="step-tag-dot"></span>Go-live & Onboarding Call</div>
@@ -1295,5 +1305,86 @@ function showCalendar(show) {
   }
 })();
 </script>
+
+
+
+
+
+
+
+<!-- FUTURISTIC INTERACTIVE OVERLAYS & CONTROLS -->
+<div id="scroll-progress" style="position: fixed; top: 0; left: 0; height: 3px; background: var(--blue); z-index: 10001; width: 0%; transition: width 0.1s ease; box-shadow: 0 0 8px var(--blue-glow);"></div>
+<div class="scan-line" style="position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(to right, transparent, var(--blue), transparent); opacity: 0.03; z-index: 10000; pointer-events: none; animation: scan 8s linear infinite;"></div>
+
+<style>
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+/* Mouse spotlight/shine support for light mode */
+.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.card::before, .pricing-card::before, .c-card::before, .blog-card::before, .contact-card::before, .feature-block::before, .result-card::before, .testimonial-card::before, .cta-block::before, .os-preview::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(300px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(47, 91, 255, 0.06), transparent 80%);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1;
+}
+.card:hover::before, .pricing-card:hover::before, .c-card:hover::before, .blog-card:hover::before, .contact-card:hover::before, .feature-block:hover::before, .result-card:hover::before, .testimonial-card:hover::before, .cta-block:hover::before, .os-preview:hover::before {
+  opacity: 1;
+}
+.card > *, .pricing-card > *, .c-card > *, .blog-card > *, .contact-card > *, .feature-block > *, .result-card > *, .testimonial-card > *, .cta-block > *, .os-preview > * {
+  position: relative;
+  z-index: 2;
+}
+/* Futuristic card hover enhancements */
+.card:hover, .pricing-card:hover, .c-card:hover, .blog-card:hover, .contact-card:hover, .feature-block:hover, .result-card:hover, .os-preview:hover {
+  transform: translateY(-4px);
+  border-color: rgba(47, 91, 255, 0.25) !important;
+  box-shadow: 0 12px 30px rgba(47, 91, 255, 0.05) !important;
+}
+.nav-cta, .btn-primary, .book-btn {
+  box-shadow: 0 4px 14px rgba(47, 91, 255, 0.18);
+  transition: all 0.25s ease !important;
+}
+.nav-cta:hover, .btn-primary:hover, .book-btn:hover {
+  box-shadow: 0 6px 20px rgba(47, 91, 255, 0.35) !important;
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Futuristic Monospaced typography overrides */
+.hero-kicker, .section-kicker, .kicker, .tag, .pricing-badge, .os-title, .os-tab, .os-status-badge, .fc-label, .meta, .hero-stat .lbl, .pricing-freq {
+  font-family: 'Space Mono', Courier, monospace !important;
+  text-transform: uppercase;
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+}
+.hero-stat .lbl { text-transform: none; font-size: 12px !important; letter-spacing: 0.02em !important; }
+</style>
+
+<script>
+// Mouse Move Spotlight Interaction
+document.addEventListener('mousemove', e => {
+  document.querySelectorAll('.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview').forEach(item => {
+    const rect = item.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    item.style.setProperty('--mouse-x', `${x}px`);
+    item.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+
+// Scroll Progress Bar
+window.addEventListener('scroll', () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = window.scrollY;
+  const progressWidth = scrollable > 0 ? (scrolled / scrollable) * 100 : 0;
+  const progressEl = document.getElementById('scroll-progress');
+  if (progressEl) progressEl.style.width = progressWidth + '%';
+});
+</script>
+
 </body>
 </html>

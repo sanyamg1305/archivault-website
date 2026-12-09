@@ -33,30 +33,6 @@
 <meta name="twitter:image:alt" content="Archivault - The Architect-Client Relationship OS">
 
 <!-- ── STRUCTURED DATA ────────────────────────────── -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Archivault",
-  "description": "The operating system for architect-client relationships. Structured visibility, documented approvals, and referral growth - built for architecture and interior design firms in India.",
-  "url": "https://archivault.in/",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/OnlineOnly",
-    "price": "0",
-    "priceCurrency": "INR",
-    "description": "Request a demo"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Archivault",
-    "url": "https://archivault.in/",
-    "email": "hello@archivault.in"
-  }
-}
-</script>
 
 <!-- ── GOOGLE ANALYTICS ───────────────────────────── -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6RZTG7N08D"></script>
@@ -70,10 +46,7 @@
 <!-- ── FONTS ──────────────────────────────────────── -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
@@ -82,22 +55,23 @@
 
 :root {
   --ink: #0F0F10;
-  --ink2:   #1E2D45;
-  --muted:  #6B7A96;
-  --dim:    #D8DEE9;
-  --bg:     #FAFAF8;
-  --white:  #FFFFFF;
+  --ink2: #1E2D45;
+  --muted: #6B7A96;
+  --dim: #D8DEE9;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
   --blue: #2F5BFF;
   --blue-d: #1E4AE6;
   --blue-l: #ECF0FF;
-  --red:    #D93636;
-  --red-l:  #FEF2F2;
-  --green:  #15803D;
-  --green-l:#F0FDF4;
-  --amber:  #B45309;
-  --amber-l:#FFFBEB;
+  --green: #15803D;
+  --green-l: #F0FDF4;
+  --red: #D93636;
+  --red-l: #FEF2F2;
+  --amber: #B45309;
+  --amber-l: #FFFBEB;
   --serif: 'DM Serif Display', Georgia, serif;
-  --sans:  'Google Sans', 'Google Sans Variable', system-ui, sans-serif;
+  --sans: 'Google Sans', 'Google Sans Variable', system-ui, sans-serif;
+  --blue-glow: rgba(47, 91, 255, 0.25);
 }
 
 html { scroll-behavior: smooth; }
@@ -116,13 +90,13 @@ nav {
   padding: 0 48px;
   height: 60px;
   display: flex; align-items: center; justify-content: space-between;
-  background: rgba(250,250,248,0.0);
+  background: rgba(250, 250, 248, 0.0);
   backdrop-filter: blur(0px);
   border-bottom: 1px solid transparent;
   transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
 }
 nav.scrolled {
-  background: rgba(250,250,248,0.88);
+  background: rgba(250, 250, 248, 0.88);
   backdrop-filter: blur(12px);
   border-bottom-color: var(--dim);
 }
@@ -1092,10 +1066,170 @@ body:hover #cursor-dot { opacity: 1; }
   footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 20px; }
   footer span:last-child { flex-direction: column; gap: 10px; }
 }
+
+/* Futuristic Hero Layout styles */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 24px;
+  }
+  .hero-left {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* High-Tech OS Mockup styles */
+.os-preview {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white);
+  border: 1px solid var(--dim);
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgba(47, 91, 255, 0.08);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+.os-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--dim);
+  padding-bottom: 12px;
+}
+.os-dots {
+  display: flex;
+  gap: 6px;
+}
+.os-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.os-dot.red { background: #FF5F56; }
+.os-dot.yellow { background: #FFBD2E; }
+.os-dot.green { background: #27C93F; }
+.os-title {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+  font-family: Courier, monospace;
+  letter-spacing: 0.1em;
+}
+.os-tabs {
+  display: flex;
+  gap: 6px;
+}
+.os-tab {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.os-tab.active {
+  background: var(--blue-l);
+  color: var(--blue);
+}
+.os-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.os-item {
+  border: 1px solid var(--dim);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+}
+.os-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.os-item-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.os-item-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+.os-status-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: inline-block;
+  text-align: center;
+}
+.os-status-badge::after {
+  content: "Pending Approval";
+  animation: approvalText 6s infinite ease-in-out;
+}
+@keyframes approvalText {
+  0%, 40% {
+    content: "Pending Client Approval";
+    background: var(--amber-l);
+    color: var(--amber);
+  }
+  50%, 90% {
+    content: "Approved by Client";
+    background: var(--green-l);
+    color: var(--green);
+  }
+}
+.os-budget-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--blue);
+  box-shadow: 0 0 6px var(--blue-glow);
+  animation: budgetFill 6s infinite ease-in-out;
+}
+@keyframes budgetFill {
+  0%, 40% { width: 45%; }
+  50%, 90% { width: 86%; }
+}
 </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
+<!-- archivault-seo:start -->
+<!-- SEO / AEO / GEO: schema.org graph, social cards, canonical signals -->
+<meta name="theme-color" content="#2F5BFF">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="alternate" hreflang="en-IN" href="https://archivault.in/">
+<link rel="alternate" hreflang="x-default" href="https://archivault.in/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://archivault.in/#organization","name":"Archivault","alternateName":"Archivault by Aashiyana Build Pro Mart","url":"https://archivault.in/","logo":{"@type":"ImageObject","@id":"https://archivault.in/#logo","url":"https://archivault.in/logo.svg","contentUrl":"https://archivault.in/logo.svg","width":512,"height":512,"caption":"Archivault"},"image":{"@id":"https://archivault.in/#logo"},"description":"Archivault is the architect-client relationship operating system for architecture and interior design firms in India: client portal, documented approvals, material and budget tracking, design version control and site logs.","slogan":"The Architect-Client Relationship OS","email":"hello@archivault.in","telephone":"+91-9082525482","foundingLocation":{"@type":"Place","name":"India"},"areaServed":{"@type":"Country","name":"India"},"knowsLanguage":"en-IN","parentOrganization":{"@type":"Organization","name":"Aashiyana Build Pro Mart"},"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"hello@archivault.in","telephone":"+91-9082525482","areaServed":"IN","availableLanguage":["en","hi"]},{"@type":"ContactPoint","contactType":"customer support","email":"hello@archivault.in","areaServed":"IN"}],"sameAs":["https://twitter.com/archivault_in"]},{"@type":"WebSite","@id":"https://archivault.in/#website","url":"https://archivault.in/","name":"Archivault","description":"The architect-client relationship operating system for Indian design firms.","publisher":{"@id":"https://archivault.in/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://archivault.in/#webpage","url":"https://archivault.in/","name":"Archivault - The Architect-Client Relationship OS for Indian Design Firms","description":"Archivault is the architect-client relationship OS for Indian design firms: a branded client portal, documented approvals, budget transparency and site logs.","isPartOf":{"@id":"https://archivault.in/#website"},"about":{"@id":"https://archivault.in/#organization"},"inLanguage":"en-IN","primaryImageOfPage":"https://archivault.in/og-image.png","dateModified":"2026-12-09","breadcrumb":{"@id":"https://archivault.in/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://archivault.in/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{"@id":"https://archivault.in/","@type":"WebPage","url":"https://archivault.in/"}}]},{"@type":"SoftwareApplication","@id":"https://archivault.in/#software","name":"Archivault","alternateName":"Archivault Client Portal OS","applicationCategory":"BusinessApplication","applicationSubCategory":"Client portal and project management for design firms","operatingSystem":"Web browser (Chrome, Safari, Firefox, Edge)","url":"https://archivault.in/","description":"Web platform that gives architecture and interior design firms a branded client portal, documented approvals, material and vendor management, budget transparency, design version control and site execution logs.","publisher":{"@id":"https://archivault.in/#organization"},"inLanguage":"en-IN","featureList":["White-label client portal","Documented approval workflow","Material and vendor management","Budget dashboard with client visibility","Design version control","Site execution logs and progress photos","Audit trail for every decision","Role-based access: Admin, Team Member, Vendor, Trades, Client"],"audience":{"@type":"BusinessAudience","name":"Architecture and interior design firms","geographicArea":{"@type":"Country","name":"India"}},"offers":[{"@type":"Offer","name":"Starter","price":"7999","priceCurrency":"INR","url":"https://archivault.in/pricing","availability":"https://schema.org/InStock","description":"Per firm, per month. Up to 40 active users. All core features.","eligibleRegion":{"@type":"Country","name":"India"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"7999","priceCurrency":"INR","billingDuration":{"@type":"QuantitativeValue","value":1,"unitCode":"MON"}}},{"@type":"Offer","name":"Enterprise","price":"14999","priceCurrency":"INR","url":"https://archivault.in/pricing","availability":"https://schema.org/InStock","description":"Per firm, per month. Unlimited active users and white-label custom domain.","eligibleRegion":{"@type":"Country","name":"India"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"14999","priceCurrency":"INR","billingDuration":{"@type":"QuantitativeValue","value":1,"unitCode":"MON"}}}]},{"@type":"FAQPage","@id":"https://archivault.in/#faq","url":"https://archivault.in/","name":"Archivault frequently asked questions","isPartOf":{"@id":"https://archivault.in/#webpage"},"inLanguage":"en-IN","mainEntity":[{"@type":"Question","name":"Do my clients need to download an app?","acceptedAnswer":{"@type":"Answer","text":"No. Clients access their portal through a link - nothing to download, nothing to install. It works in any browser on any device. Most clients check it on their phone without any friction."}},{"@type":"Question","name":"What if my clients are not very tech-savvy?","acceptedAnswer":{"@type":"Answer","text":"Archivault is designed for clients, not for architects. The client view shows only what they need to see: progress photos, their approvals, and their budget. No dashboards, no complexity. If they can use WhatsApp, they can use Archivault."}},{"@type":"Question","name":"How long does it take to get set up?","acceptedAnswer":{"@type":"Answer","text":"Most firms are fully set up and have their first project live within 1-2 days. We handle the onboarding with you directly - you don't figure it out alone. By the end of day two, your next client briefing can be done through Archivault."}},{"@type":"Question","name":"Is our project data secure?","acceptedAnswer":{"@type":"Answer","text":"Yes. All data is encrypted in transit and at rest, hosted on cloud infrastructure (AWS/GCP) with industry-standard security practices. Your project data, client information, and documents are private to your firm and your clients only."}},{"@type":"Question","name":"Can I still use WhatsApp alongside Archivault?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. WhatsApp is great for quick, informal messages. Archivault handles the structured side - approvals, budget updates, progress reports, documents. Most firms use both: WhatsApp for casual conversation, Archivault for everything that needs to be on record."}},{"@type":"Question","name":"Does it work for interior design firms too, or just architects?","acceptedAnswer":{"@type":"Answer","text":"Archivault is built for both. The approval and budget workflows are actually even more critical in interior design, where there are dozens of material selections and micro-decisions per project. Many of our early users are interior design studios."}},{"@type":"Question","name":"What happens to my data if I stop using Archivault?","acceptedAnswer":{"@type":"Answer","text":"Your data is yours. You can export all project records, approvals, documents, and communications before cancelling. We don't hold your data hostage and we don't make it hard to leave - though most firms don't want to."}}]}]}</script>
+<!-- archivault-seo:end -->
 </head>
 <body>
 
@@ -1126,18 +1260,67 @@ body:hover #cursor-dot { opacity: 1; }
 <div id="hero">
   <div class="hero-bg-word">OS</div>
   <div class="hero-inner">
-    <div class="hero-kicker fade-up">For architecture & interior design firms</div>
-    <h1 class="hero-title fade-up" style="transition-delay:.08s">
-      Your design is brilliant.<br><em>Your client doesn't feel that way.</em>
-    </h1>
-    <p class="hero-sub fade-up" style="transition-delay:.16s">
-      Archivault is the operating system for the architect-client relationship - so great work finally gets the experience it deserves.
-    </p>
-    <div class="hero-actions fade-up" style="transition-delay:.22s">
-      <a href="#cta" class="btn-primary">See how it works</a>
-      <a href="#pain" class="btn-ghost">What's breaking right now</a>
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-kicker fade-up">For architecture & interior design firms</div>
+        <h1 class="hero-title fade-up" style="transition-delay:.08s">
+          Your design is brilliant.<br><em>Your client doesn't feel that way.</em>
+        </h1>
+        <p class="hero-sub fade-up" style="transition-delay:.16s">
+          Archivault is the operating system for the architect-client relationship - so great work finally gets the experience it deserves.
+        </p>
+        <div class="hero-actions fade-up" style="transition-delay:.22s">
+          <a href="#cta" class="btn-primary">See how it works</a>
+          <a href="#pain" class="btn-ghost">What's breaking right now</a>
+        </div>
+      </div>
+      <div class="hero-right fade-up" style="transition-delay:.28s">
+        <!-- High-Tech OS Mockup Panel -->
+        <div class="os-preview">
+          <div class="os-titlebar">
+            <div class="os-dots">
+              <span class="os-dot red"></span>
+              <span class="os-dot yellow"></span>
+              <span class="os-dot green"></span>
+            </div>
+            <div class="os-title">ARCHIVAULT OS [v2.4]</div>
+            <span style="font-size:10px; color:var(--blue); font-family:Courier, monospace; font-weight:bold;">● LIVE</span>
+          </div>
+          <div class="os-tabs">
+            <span class="os-tab active">Living Room</span>
+            <span class="os-tab">Kitchen</span>
+            <span class="os-tab">Master Suite</span>
+          </div>
+          <div class="os-content">
+            <div class="os-item">
+              <div class="os-item-left">
+                <div class="os-item-name">Marazzi Italian Tiles</div>
+                <div class="os-item-sub">Flooring &gt; Room A1</div>
+              </div>
+              <span class="os-status-badge"></span>
+            </div>
+            <div class="os-item">
+              <div class="os-item-left">
+                <div class="os-item-name">Site execution log</div>
+                <div class="os-item-sub">Updates verified by Rajesh (Civil)</div>
+              </div>
+              <span style="font-size:11px; color:var(--blue); font-weight:500; font-family:Courier, monospace;">4 Photos</span>
+            </div>
+            <div style="border: 1px solid var(--dim); border-radius: 8px; padding: 12px; background: var(--white); display: flex; flex-direction: column; gap: 8px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <span style="font-weight:500; color:var(--ink);">Project Margin</span>
+                <span style="color:var(--blue); font-weight:600; font-family:Courier, monospace;">86%</span>
+              </div>
+              <div style="height:6px; background:var(--dim); border-radius:3px; overflow:hidden;">
+                <div class="os-budget-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="hero-stats stagger-children fade-up" style="transition-delay:.3s">
+    
+    <div class="hero-stats stagger-children fade-up" style="transition-delay:.34s">
       <div class="hero-stat">
         <span class="num count-up" data-target="10" data-prefix="₹" data-suffix="L+">₹10L+</span>
         <span class="lbl">lost per missed referral from an anxious client</span>
@@ -1924,5 +2107,86 @@ function updatePendingCount() {
   if (overviewCard) overviewCard.textContent = count;
 }
 </script>
+
+
+
+
+
+
+
+<!-- FUTURISTIC INTERACTIVE OVERLAYS & CONTROLS -->
+<div id="scroll-progress" style="position: fixed; top: 0; left: 0; height: 3px; background: var(--blue); z-index: 10001; width: 0%; transition: width 0.1s ease; box-shadow: 0 0 8px var(--blue-glow);"></div>
+<div class="scan-line" style="position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(to right, transparent, var(--blue), transparent); opacity: 0.03; z-index: 10000; pointer-events: none; animation: scan 8s linear infinite;"></div>
+
+<style>
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+/* Mouse spotlight/shine support for light mode */
+.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.card::before, .pricing-card::before, .c-card::before, .blog-card::before, .contact-card::before, .feature-block::before, .result-card::before, .testimonial-card::before, .cta-block::before, .os-preview::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(300px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(47, 91, 255, 0.06), transparent 80%);
+  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1;
+}
+.card:hover::before, .pricing-card:hover::before, .c-card:hover::before, .blog-card:hover::before, .contact-card:hover::before, .feature-block:hover::before, .result-card:hover::before, .testimonial-card:hover::before, .cta-block:hover::before, .os-preview:hover::before {
+  opacity: 1;
+}
+.card > *, .pricing-card > *, .c-card > *, .blog-card > *, .contact-card > *, .feature-block > *, .result-card > *, .testimonial-card > *, .cta-block > *, .os-preview > * {
+  position: relative;
+  z-index: 2;
+}
+/* Futuristic card hover enhancements */
+.card:hover, .pricing-card:hover, .c-card:hover, .blog-card:hover, .contact-card:hover, .feature-block:hover, .result-card:hover, .os-preview:hover {
+  transform: translateY(-4px);
+  border-color: rgba(47, 91, 255, 0.25) !important;
+  box-shadow: 0 12px 30px rgba(47, 91, 255, 0.05) !important;
+}
+.nav-cta, .btn-primary, .book-btn {
+  box-shadow: 0 4px 14px rgba(47, 91, 255, 0.18);
+  transition: all 0.25s ease !important;
+}
+.nav-cta:hover, .btn-primary:hover, .book-btn:hover {
+  box-shadow: 0 6px 20px rgba(47, 91, 255, 0.35) !important;
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Futuristic Monospaced typography overrides */
+.hero-kicker, .section-kicker, .kicker, .tag, .pricing-badge, .os-title, .os-tab, .os-status-badge, .fc-label, .meta, .hero-stat .lbl, .pricing-freq {
+  font-family: 'Space Mono', Courier, monospace !important;
+  text-transform: uppercase;
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+}
+.hero-stat .lbl { text-transform: none; font-size: 12px !important; letter-spacing: 0.02em !important; }
+</style>
+
+<script>
+// Mouse Move Spotlight Interaction
+document.addEventListener('mousemove', e => {
+  document.querySelectorAll('.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview').forEach(item => {
+    const rect = item.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    item.style.setProperty('--mouse-x', `${x}px`);
+    item.style.setProperty('--mouse-y', `${y}px`);
+  });
+});
+
+// Scroll Progress Bar
+window.addEventListener('scroll', () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = window.scrollY;
+  const progressWidth = scrollable > 0 ? (scrolled / scrollable) * 100 : 0;
+  const progressEl = document.getElementById('scroll-progress');
+  if (progressEl) progressEl.style.width = progressWidth + '%';
+});
+</script>
+
 </body>
 </html>
