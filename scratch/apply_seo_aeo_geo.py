@@ -71,7 +71,17 @@ BLOG_ARTICLES = [
     ("architecture-firm-software-india", "Tools & Systems"),
     ("manage-multiple-architecture-projects", "Project Management"),
     ("interior-design-client-management-india", "Client Management"),
+    ("client-onboarding-checklist-design-firm", "Client Management"),
+    ("handle-scope-changes-design-projects", "Scope Management"),
+    ("project-handover-checklist-design-firm", "Project Handover"),
 ]
+
+# slug -> publish date, for articles added after the first set
+ARTICLE_DATES = {
+    "client-onboarding-checklist-design-firm": "2026-12-09",
+    "handle-scope-changes-design-projects": "2026-12-09",
+    "project-handover-checklist-design-firm": "2026-12-09",
+}
 
 
 # ---------------------------------------------------------------- helpers
@@ -421,7 +431,7 @@ def upgrade(path, url, kind):
             "description": desc,
             "articleSection": section,
             "inLanguage": "en-IN",
-            "datePublished": PUBLISHED,
+            "datePublished": ARTICLE_DATES.get(slug, PUBLISHED),
             "dateModified": TODAY,
             "author": {"@id": ORG_ID},
             "publisher": {"@id": ORG_ID},
