@@ -1701,10 +1701,11 @@ function pdSwitchTab(el, tabId) {
   document.getElementById('pd-tab-' + tabId).style.display = 'block';
 
   const sidebarMap = { approvals: 1, documents: 2 };
-  document.querySelectorAll('.pd-sidebar-item').forEach((item, i) => item.classList.remove('active'));
-  if (tabId === 'approvals') document.querySelectorAll('.pd-sidebar-item')[4].classList.add('active');
-  else if (tabId === 'documents') document.querySelectorAll('.pd-sidebar-item')[5].classList.add('active');
-  else document.querySelectorAll('.pd-sidebar-item')[0].classList.add('active');
+  const sidebarFor = { overview: 'Sharma Residence', approvals: 'Approvals', documents: 'Documents' };
+  const sidebarLabel = sidebarFor[tabId] || sidebarFor.overview;
+  document.querySelectorAll('.pd-sidebar-item').forEach(item => {
+    item.classList.toggle('active', item.textContent.includes(sidebarLabel));
+  });
 }
 
 function pdApprove(btn) {
@@ -1755,6 +1756,26 @@ function updatePendingCount() {
 .pd-frame .pd-body{overflow:hidden}
 /* anchor jumps land below the fixed nav */
 #product-demo,#pain,#faq,#pricing,#testimonials,#cta{scroll-margin-top:80px}
+</style>
+<!-- archivault-spacing -->
+<style id="archivault-spacing">
+:root{--content:1100px;--gutter:48px;--section-y:100px;--prose:720px}
+/* one content width */
+.hero-inner,.pain-inner,.features,.pricing-section,.faq-section,.stats-inner,.main-layout,.search-controls,.blog-hero,.blog-grid,.hero,#product-demo,#testimonials,#pricing,#faq{max-width:var(--content)!important;margin-left:auto!important;margin-right:auto!important}
+.article-wrap,.wrap,.page-wrap,.support-header,.support-body,.cat-tabs{max-width:var(--prose)!important;margin-left:auto!important;margin-right:auto!important}
+/* one gutter */
+.hero-inner,.pain-inner,.features,.pricing-section,.faq-section,.stats-inner,.main-layout,.search-controls,.blog-hero,.blog-grid,.hero,#product-demo,#testimonials,#pricing,#faq,.article-wrap,.wrap,.page-wrap,.support-header,.support-body,.cat-tabs{padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}
+/* one vertical rhythm */
+.hero{padding-top:140px!important;padding-bottom:80px!important}
+.blog-hero{padding-top:120px!important;padding-bottom:60px!important}
+.article-wrap,.wrap,.page-wrap{padding-top:120px!important;padding-bottom:var(--section-y)!important}
+.support-header{padding-top:120px!important;padding-bottom:0!important}
+#pain,#product-demo,#testimonials,#pricing,#faq,.features,.pricing-section,.blog-grid,.main-layout,.support-body{padding-top:var(--section-y)!important;padding-bottom:var(--section-y)!important}
+#cta{padding-top:80px!important;padding-bottom:0!important}
+@media(max-width:768px){
+  :root{--gutter:24px;--section-y:64px}
+  .hero{padding-top:110px!important;padding-bottom:64px!important}
+}
 </style>
 </body>
 </html>
