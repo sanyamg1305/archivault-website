@@ -51,12 +51,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1
   background:rgba(250, 250, 248, 0.92);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--dim)
 }
-.topbar-logo{font-family:var(--serif);font-size:19px;letter-spacing:0.04em;color:var(--ink);text-decoration:none}
+.topbar-logo{font-family:var(--serif);font-size:18px;letter-spacing:0.04em;color:var(--ink);text-decoration:none}
 .topbar-logo span{color:var(--blue)}
 .topbar-right{display:flex;align-items:center;gap:16px}
-.topbar-step-label{font-size:12px;font-weight:500;color:var(--muted)}
+.topbar-step-label{font-size:14px;font-weight:500;color:var(--muted)}
 .topbar-step-label strong{color:var(--ink2)}
-.topbar-exit{font-size:12px;color:var(--muted);text-decoration:none;transition:color 0.15s}
+.topbar-exit{font-size:14px;color:var(--muted);text-decoration:none;transition:color 0.15s}
 .topbar-exit:hover{color:var(--ink)}
 
 /* ── PROGRESS BAR ─────────────────────────────────── */
@@ -86,25 +86,25 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 /* ── STEP HEADER ─────────────────────────────────── */
 .step-tag{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  font-size:14px;font-weight:500;letter-spacing:0.01em;text-transform:none;
   color:var(--blue);margin-bottom:12px
 }
 .step-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.step-title{font-family:var(--serif);font-size:clamp(28px,4vw,40px);line-height:1.15;margin-bottom:10px;color:var(--ink)}
-.step-sub{font-size:15px;color:var(--muted);font-weight:300;line-height:1.65;max-width:580px;margin-bottom:40px}
+.step-title{font-family:var(--serif);font-size:clamp(32px,4.2vw,48px);line-height:1.15;margin-bottom:10px;color:var(--ink)}
+.step-sub{font-size:17px;color:var(--muted);font-weight:300;line-height:1.65;max-width:580px;margin-bottom:40px}
 
 /* ── FORM GROUPS ─────────────────────────────────── */
 .form-group{margin-bottom:32px}
 .form-label{
-  display:block;font-size:13px;font-weight:500;color:var(--ink2);
+  display:block;font-size:14px;font-weight:500;color:var(--ink2);
   margin-bottom:8px;line-height:1.4
 }
 .form-label-num{
   display:inline-flex;align-items:center;justify-content:center;
   width:22px;height:22px;border-radius:50%;background:var(--blue-l);
-  color:var(--blue);font-size:11px;font-weight:500;margin-right:8px;flex-shrink:0
+  color:var(--blue);font-size:14px;font-weight:500;margin-right:8px;flex-shrink:0
 }
-.form-hint{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.form-hint{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
 
 /* Text input */
 .form-input{
@@ -125,7 +125,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 .option-label{
   display:flex;align-items:center;gap:10px;
   padding:11px 14px;border:1.5px solid var(--dim);border-radius:var(--radius-sm);
-  cursor:pointer;font-size:13.5px;color:var(--ink2);
+  cursor:pointer;font-size:14px;color:var(--ink2);
   background:var(--white);transition:border-color 0.15s,background 0.15s,box-shadow 0.15s;
   line-height:1.4;user-select:none
 }
@@ -146,10 +146,10 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
   content:'';width:6px;height:6px;border-radius:50%;background:#fff
 }
 .option-item input[type="checkbox"]:checked ~ .option-label .option-indicator::after{
-  content:'✓';font-size:10px;color:#fff;line-height:1;font-weight:700
+  content:'✓';font-size:14px;color:#fff;line-height:1;font-weight:700
 }
 .option-text{flex:1}
-.option-sub{font-size:11.5px;color:var(--muted);font-weight:300;margin-top:1px}
+.option-sub{font-size:14px;color:var(--muted);font-weight:300;margin-top:1px}
 
 /* Other text inline */
 .other-wrap{display:none;margin-top:8px}
@@ -163,8 +163,8 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
   background:var(--ink);border-radius:var(--radius);padding:28px 32px;
   margin-bottom:28px;display:flex;align-items:flex-start;gap:20px
 }
-.fw-intro-icon{font-size:28px;flex-shrink:0;margin-top:2px}
-.fw-intro-text h3{font-family:var(--serif);font-size:21px;color:#fff;margin-bottom:6px}
+.fw-intro-icon{font-size:clamp(24px,3vw,32px);flex-shrink:0;margin-top:2px}
+.fw-intro-text h3{font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:6px}
 .fw-intro-text p{font-size:14px;color:rgba(255,255,255,0.6);font-weight:300;line-height:1.6}
 
 .fw-section{margin-bottom:24px}
@@ -174,17 +174,17 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 }
 .fw-section-icon{
   width:32px;height:32px;border-radius:8px;background:var(--blue-l);
-  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0
 }
 .fw-section-title{font-size:14px;font-weight:500;color:var(--ink)}
 .fw-features{display:flex;flex-direction:column;gap:6px}
 .fw-feature{
   display:flex;align-items:flex-start;gap:10px;
-  font-size:13px;color:var(--muted);line-height:1.5;padding:2px 0
+  font-size:14px;color:var(--muted);line-height:1.5;padding:2px 0
 }
 .fw-feature-dot{
   width:18px;height:18px;border-radius:50%;background:var(--green-l);
-  color:var(--green);font-size:10px;font-weight:700;
+  color:var(--green);font-size:14px;font-weight:700;
   display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px
 }
 .fw-feature strong{color:var(--ink2);font-weight:500}
@@ -192,7 +192,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 /* ── CUSTOMISATION SECTION ────────────────────────── */
 .addon-section{margin-bottom:28px}
 .addon-section-head{
-  font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  font-size:14px;font-weight:500;letter-spacing:0.01em;text-transform:none;
   color:var(--blue);margin-bottom:12px;display:flex;align-items:center;gap:6px
 }
 .addon-section-head::after{content:'';flex:1;height:1px;background:var(--blue-l)}
@@ -210,11 +210,11 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 .rank-item.drag-over{border-color:var(--blue);background:var(--blue-ll)}
 .rank-num{
   width:26px;height:26px;border-radius:50%;background:var(--blue-l);
-  color:var(--blue);font-size:12px;font-weight:500;
+  color:var(--blue);font-size:14px;font-weight:500;
   display:flex;align-items:center;justify-content:center;flex-shrink:0
 }
-.rank-text{flex:1;font-size:13.5px;color:var(--ink2)}
-.rank-handle{color:#c8d0dc;font-size:16px;cursor:grab}
+.rank-text{flex:1;font-size:14px;color:var(--ink2)}
+.rank-handle{color:#c8d0dc;font-size:17px;cursor:grab}
 
 /* ── BUTTONS ─────────────────────────────────────── */
 .btn-row{display:flex;align-items:center;gap:12px;margin-top:40px}
@@ -233,17 +233,17 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
   transition:border-color 0.15s,color 0.15s
 }
 .btn-secondary:hover{border-color:#b0bcd4;color:var(--ink2)}
-.btn-primary.large{padding:16px 40px;font-size:15px}
+.btn-primary.large{padding:16px 40px;font-size:17px}
 
 /* ── CONFIRMATION ─────────────────────────────────── */
 .confirm-wrap{max-width:640px;margin:0 auto;padding:60px 24px;text-align:center}
 .confirm-icon{
   width:72px;height:72px;border-radius:50%;background:var(--green-l);
-  display:flex;align-items:center;justify-content:center;font-size:32px;
+  display:flex;align-items:center;justify-content:center;font-size:clamp(24px,3vw,32px);
   margin:0 auto 28px
 }
-.confirm-title{font-family:var(--serif);font-size:36px;margin-bottom:12px;color:var(--ink)}
-.confirm-sub{font-size:16px;color:var(--muted);font-weight:300;line-height:1.65;margin-bottom:48px}
+.confirm-title{font-family:var(--serif);font-size:clamp(32px,4.2vw,48px);margin-bottom:12px;color:var(--ink)}
+.confirm-sub{font-size:17px;color:var(--muted);font-weight:300;line-height:1.65;margin-bottom:48px}
 .confirm-steps{
   display:flex;flex-direction:column;gap:0;
   text-align:left;margin-bottom:48px;
@@ -256,11 +256,11 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
 .confirm-step:last-child{border-bottom:none}
 .confirm-step-num{
   width:32px;height:32px;border-radius:50%;background:var(--blue-l);
-  color:var(--blue);font-family:var(--serif);font-size:16px;
+  color:var(--blue);font-family:var(--serif);font-size:17px;
   display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px
 }
 .confirm-step-body h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px}
-.confirm-step-body p{font-size:13px;color:var(--muted);line-height:1.5;font-weight:300}
+.confirm-step-body p{font-size:14px;color:var(--muted);line-height:1.5;font-weight:300}
 .confirm-actions{display:flex;flex-direction:column;gap:10px;align-items:center}
 .confirm-action-link{
   display:flex;align-items:center;gap:10px;width:100%;max-width:320px;
@@ -269,7 +269,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
   background:var(--white);transition:border-color 0.15s,background 0.15s
 }
 .confirm-action-link:hover{border-color:var(--blue);background:var(--blue-ll)}
-.confirm-action-icon{font-size:16px}
+.confirm-action-icon{font-size:17px}
 
 /* ── RESPONSIVE ───────────────────────────────────── */
 @media(max-width:640px){
@@ -1099,7 +1099,7 @@ main{flex:1;padding-top:80px;padding-bottom:80px}
         <span style="font-size:22px">📅</span>
         <div>
           <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px">A calendar invite will be sent after you submit.</div>
-          <div style="font-size:12.5px;color:var(--muted);font-weight:300">Or book directly at <a href="https://calendar.app.google/YYfKLqwQS4JDQmht6" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:500">calendar.app.google</a></div>
+          <div style="font-size:14px;color:var(--muted);font-weight:300">Or book directly at <a href="https://calendar.app.google/YYfKLqwQS4JDQmht6" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:500">calendar.app.google</a></div>
         </div>
       </div>
     </div>
@@ -1313,79 +1313,14 @@ function showCalendar(show) {
 
 
 
-<!-- FUTURISTIC INTERACTIVE OVERLAYS & CONTROLS -->
-<div id="scroll-progress" style="position: fixed; top: 0; left: 0; height: 3px; background: var(--blue); z-index: 10001; width: 0%; transition: width 0.1s ease; box-shadow: 0 0 8px var(--blue-glow);"></div>
-<div class="scan-line" style="position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(to right, transparent, var(--blue), transparent); opacity: 0.03; z-index: 10000; pointer-events: none; animation: scan 8s linear infinite;"></div>
 
+<!-- archivault-calm-ui -->
 <style>
-@keyframes scan {
-  0% { top: 0%; }
-  50% { top: 100%; }
-  100% { top: 0%; }
-}
-/* Mouse spotlight/shine support for light mode */
-.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview {
-  position: relative !important;
-  overflow: hidden !important;
-}
-.card::before, .pricing-card::before, .c-card::before, .blog-card::before, .contact-card::before, .feature-block::before, .result-card::before, .testimonial-card::before, .cta-block::before, .os-preview::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(300px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(47, 91, 255, 0.06), transparent 80%);
-  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1;
-}
-.card:hover::before, .pricing-card:hover::before, .c-card:hover::before, .blog-card:hover::before, .contact-card:hover::before, .feature-block:hover::before, .result-card:hover::before, .testimonial-card:hover::before, .cta-block:hover::before, .os-preview:hover::before {
-  opacity: 1;
-}
-.card > *, .pricing-card > *, .c-card > *, .blog-card > *, .contact-card > *, .feature-block > *, .result-card > *, .testimonial-card > *, .cta-block > *, .os-preview > * {
-  position: relative;
-  z-index: 2;
-}
-/* Futuristic card hover enhancements */
-.card:hover, .pricing-card:hover, .c-card:hover, .blog-card:hover, .contact-card:hover, .feature-block:hover, .result-card:hover, .os-preview:hover {
-  transform: translateY(-4px);
-  border-color: rgba(47, 91, 255, 0.25) !important;
-  box-shadow: 0 12px 30px rgba(47, 91, 255, 0.05) !important;
-}
-.nav-cta, .btn-primary, .book-btn {
-  box-shadow: 0 4px 14px rgba(47, 91, 255, 0.18);
-  transition: all 0.25s ease !important;
-}
-.nav-cta:hover, .btn-primary:hover, .book-btn:hover {
-  box-shadow: 0 6px 20px rgba(47, 91, 255, 0.35) !important;
-  transform: translateY(-1px) scale(1.02);
-}
-
-/* Futuristic Monospaced typography overrides */
-.hero-kicker, .section-kicker, .kicker, .tag, .pricing-badge, .os-title, .os-tab, .os-status-badge, .fc-label, .meta, .hero-stat .lbl, .pricing-freq {
-  font-family: 'Space Mono', Courier, monospace !important;
-  text-transform: uppercase;
-  font-size: 11px !important;
-  letter-spacing: 0.12em !important;
-}
-.hero-stat .lbl { text-transform: none; font-size: 12px !important; letter-spacing: 0.02em !important; }
+.card,.pricing-card,.c-card,.blog-card,.contact-card,.feature-block,.result-card,.testimonial-card,.cta-block,.os-preview{overflow:hidden}
+.card,.pricing-card,.c-card,.blog-card,.contact-card,.feature-block,.result-card,.testimonial-card,.related-card{transition:border-color .18s ease,background-color .18s ease}
+.card:hover,.pricing-card:hover,.c-card:hover,.blog-card:hover,.contact-card:hover,.feature-block:hover,.result-card:hover,.testimonial-card:hover,.related-card:hover{transform:none!important;box-shadow:none!important;border-color:#b9c4d8!important}
+.nav-cta,.btn-primary,.book-btn{box-shadow:none!important}
+.nav-cta:hover,.btn-primary:hover,.book-btn:hover{box-shadow:none!important;transform:none!important}
 </style>
-
-<script>
-// Mouse Move Spotlight Interaction
-document.addEventListener('mousemove', e => {
-  document.querySelectorAll('.card, .pricing-card, .c-card, .blog-card, .contact-card, .feature-block, .result-card, .testimonial-card, .cta-block, .os-preview').forEach(item => {
-    const rect = item.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    item.style.setProperty('--mouse-x', `${x}px`);
-    item.style.setProperty('--mouse-y', `${y}px`);
-  });
-});
-
-// Scroll Progress Bar
-window.addEventListener('scroll', () => {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const scrolled = window.scrollY;
-  const progressWidth = scrollable > 0 ? (scrolled / scrollable) * 100 : 0;
-  const progressEl = document.getElementById('scroll-progress');
-  if (progressEl) progressEl.style.width = progressWidth + '%';
-});
-</script>
-
 </body>
 </html>
