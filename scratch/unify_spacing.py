@@ -30,20 +30,20 @@ BLOCK = f"""{MARK}
 <style id="archivault-spacing">
 :root{{--content:1100px;--gutter:48px;--section-y:100px;--prose:720px}}
 /* one content width */
-{WIDE}{{max-width:var(--content)!important;margin-left:auto!important;margin-right:auto!important}}
-{PROSE}{{max-width:var(--prose)!important;margin-left:auto!important;margin-right:auto!important}}
+{WIDE}{{max-width:var(--content);margin-left:auto;margin-right:auto}}
+{PROSE}{{max-width:var(--prose);margin-left:auto;margin-right:auto}}
 /* one gutter */
-{GUTTER}{{padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}}
+{GUTTER}{{padding-left:var(--gutter);padding-right:var(--gutter)}}
 /* one vertical rhythm */
-.hero{{padding-top:140px!important;padding-bottom:80px!important}}
-.blog-hero{{padding-top:120px!important;padding-bottom:60px!important}}
-.article-wrap,.wrap,.page-wrap{{padding-top:120px!important;padding-bottom:var(--section-y)!important}}
-.support-header{{padding-top:120px!important;padding-bottom:0!important}}
-#pain,#product-demo,#testimonials,#pricing,#faq,.features,.pricing-section,.blog-grid,.main-layout,.support-body{{padding-top:var(--section-y)!important;padding-bottom:var(--section-y)!important}}
-#cta{{padding-top:80px!important;padding-bottom:0!important}}
+.hero{{padding-top:140px;padding-bottom:80px}}
+.blog-hero{{padding-top:120px;padding-bottom:60px}}
+.article-wrap,.wrap,.page-wrap{{padding-top:120px;padding-bottom:var(--section-y)}}
+.support-header{{padding-top:120px;padding-bottom:0}}
+#pain,#product-demo,#testimonials,#pricing,#faq,.features,.pricing-section,.blog-grid,.main-layout,.support-body{{padding-top:var(--section-y);padding-bottom:var(--section-y)}}
+#cta{{padding-top:80px;padding-bottom:0}}
 @media(max-width:768px){{
   :root{{--gutter:24px;--section-y:64px}}
-  .hero{{padding-top:110px!important;padding-bottom:64px!important}}
+  .hero{{padding-top:110px;padding-bottom:64px}}
 }}
 </style>
 """
