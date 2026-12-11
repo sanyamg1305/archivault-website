@@ -67,8 +67,8 @@
 .card-icon{font-size:18px;margin-bottom: 12px;}
 .card h4{font-family: var(--serif);font-size: 17px;margin-bottom: 8px;color: var(--ink);}
 .card p{font-size:14px;color: var(--muted);margin-bottom: 0;}
-table{width: 100%;border-collapse: collapse;margin: 24px 0;font-size: 14px;background: var(--surface);border: 1px solid var(--dim);border-radius: 8px;overflow: hidden;}
-th, td{padding: 12px 18px;text-align: left;border-bottom: 1px solid var(--dim);color: var(--ink2);}
+table{width: 100%;border-collapse: collapse;margin: 24px 0;font-size: 14px;background: var(--surface);border: 1px solid var(--dim);border-radius: 8px;overflow: hidden;table-layout: fixed;}
+th, td{padding: 12px 18px;text-align: left;border-bottom: 1px solid var(--dim);color: var(--ink2);overflow-wrap: anywhere;}
 th{background: #f0f0ee;font-weight: 600;color: var(--ink);border-bottom: 1px solid var(--dim);}
 tr:last-child td{border-bottom: none;}
 ol, ul{margin-left: 24px;margin-bottom: 16px;font-size:17px;color: var(--ink2);font-weight: 300;}
@@ -113,6 +113,9 @@ nav{padding: 0 20px;}
 .nav-cta{padding: 8px 14px;font-size:14px;}
 footer{flex-direction: column;gap: 12px;text-align: center;padding: 24px 20px;}
 #terminal-overlay{padding: 16px;}
+.table-wrap{overflow-x: auto;-webkit-overflow-scrolling: touch;}
+.table-wrap table{margin: 0;min-width: 560px;}
+.glossary-dl{grid-template-columns: 1fr;}
 }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -215,7 +218,7 @@ footer{flex-direction: column;gap: 12px;text-align: center;padding: 24px 20px;}
       
       <h3>Four Core Roles</h3>
       <p>User access to Archivault is scoped strictly by role:</p>
-      <table>
+      <div class="table-wrap"><table>
         <thead>
           <tr>
             <th>Role</th>
@@ -245,10 +248,10 @@ footer{flex-direction: column;gap: 12px;text-align: center;padding: 24px 20px;}
             <td>Full control over firm-wide preferences, subscriptions, and white-label settings.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>Platform Philosophy</h3>
-      <table>
+      <div class="table-wrap"><table>
         <thead>
           <tr>
             <th>Principle</th>
@@ -273,7 +276,7 @@ footer{flex-direction: column;gap: 12px;text-align: center;padding: 24px 20px;}
             <td>No manual administrative tasks. Tools like instant client link sharing remove coordination overhead.</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
 
     <!-- ADMIN MANUAL -->
