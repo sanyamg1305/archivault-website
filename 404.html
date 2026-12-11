@@ -17,40 +17,24 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/500.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.0.0/700.css">
+<link rel="stylesheet" href="/site.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --ink: #0F0F10;
-  --ink2: #1E2D45;
-  --muted: #6B7A96;
-  --dim: #D8DEE9;
-  --bg: #FAFAF8;
-  --white: #FFFFFF;
-  --blue: #2F5BFF;
-  --blue-d: #1E4AE6;
-  --blue-l: #ECF0FF;
-  --green: #15803D;
-  --green-l: #F0FDF4;
-  --red: #D93636;
-  --red-l: #FEF2F2;
-  --amber: #B45309;
-  --amber-l: #FFFBEB;
-  --serif: 'DM Serif Display', Georgia, serif;
-  --sans: 'Google Sans', 'Google Sans Variable', system-ui, sans-serif;
-  --blue-glow: rgba(47, 91, 255, 0.25);
-}
+/* 404 only: centred layout and small ghost buttons, kept from before harmonisation */
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
-.num{font-family:var(--serif);font-size:clamp(80px,15vw,140px);line-height:1;color:var(--dim);margin-bottom:8px}
-.title{font-family:var(--serif);font-size:clamp(32px,4.2vw,48px);color:var(--ink);margin-bottom:12px}
-.sub{font-size:17px;color:var(--muted);font-weight:300;max-width:400px;line-height:1.6;margin-bottom:40px}
-.links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn-home{padding:12px 28px;background:var(--blue);color:#fff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;transition:background 0.15s}
-.btn-home:hover{background:var(--blue-d)}
-.btn-ghost{padding:12px 28px;border:1px solid var(--dim);color:var(--ink2);border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;transition:border-color 0.15s,color 0.15s}
-.btn-ghost:hover{border-color:#b0bcd4;color:var(--blue)}
-.logo{font-family:var(--serif);font-size:18px;color:var(--ink);text-decoration:none;position:fixed;top:24px;left:32px}
-.logo span{color:var(--blue)}
-@media(max-width:480px){.links{flex-direction:column;width:100%}.btn-home,.btn-ghost{width:100%;text-align:center}}
+h1{line-height:normal}
+.btn-ghost{padding:12px 28px;border:1px solid var(--dim);color:var(--ink2);border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;transition:border-color 0.15s,color 0.15s;margin-left:0}
+.num{font-family:var(--serif);font-size:clamp(80px,15vw,140px);line-height:1;color:var(--dim);margin-bottom:8px;}
+.title{font-family:var(--serif);font-size:clamp(32px,4.2vw,48px);color:var(--ink);margin-bottom:12px;}
+.sub{font-size:17px;color:var(--muted);font-weight:300;max-width:400px;line-height:1.6;margin-bottom:40px;}
+.links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.btn-home{padding:12px 28px;background:var(--blue);color:#fff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;transition:background 0.15s;}
+.btn-home:hover{background:var(--blue-d);}
+.logo{font-family:var(--serif);font-size:18px;color:var(--ink);text-decoration:none;position:fixed;top:24px;left:32px;}
+.logo span{color:var(--blue);}
+@media(max-width:480px){
+.links{flex-direction:column;width:100%;}
+.btn-home,.btn-ghost{width:100%;text-align:center;}
+}
 </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -67,21 +51,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:10
   <a href="/contact" class="btn-ghost">Contact us</a>
 </div>
 
-
-
-
-
-
-
-
 <!-- archivault-calm-ui -->
-<style>
-.card,.pricing-card,.c-card,.blog-card,.contact-card,.feature-block,.result-card,.testimonial-card,.cta-block,.os-preview{overflow:hidden}
-.card,.pricing-card,.c-card,.blog-card,.contact-card,.feature-block,.result-card,.testimonial-card,.related-card{transition:border-color .18s ease,background-color .18s ease}
-.card:hover,.pricing-card:hover,.c-card:hover,.blog-card:hover,.contact-card:hover,.feature-block:hover,.result-card:hover,.testimonial-card:hover,.related-card:hover{transform:none!important;box-shadow:none!important;border-color:#b9c4d8!important}
-.nav-cta,.btn-primary,.book-btn{box-shadow:none!important}
-.nav-cta:hover,.btn-primary:hover,.book-btn:hover{box-shadow:none!important;transform:none!important}
-</style>
+
 <!-- archivault-spacing -->
 <style id="archivault-spacing">
 :root{--content:1100px;--gutter:48px;--section-y:100px;--prose:720px}
