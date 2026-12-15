@@ -108,6 +108,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RZTG7N08D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6RZTG7N08D');</script>
 </head>
 <body>
 <div class="shell">
@@ -1061,6 +1063,7 @@ async function submitForm() {
       body: JSON.stringify(data)
     });
     if (res.ok) {
+      if (typeof avCompleteOnboarding === 'function') avCompleteOnboarding();
       goToStep(0);
     } else {
       throw new Error('Server error');
@@ -1152,5 +1155,6 @@ function showCalendar(show) {
   .hero{padding-top:110px;padding-bottom:64px}
 }
 </style>
+<script src="/tracking.js" defer></script>
 </body>
 </html>
