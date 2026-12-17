@@ -2,6 +2,8 @@
 // Sends these events to Google Analytics (G-6RZTG7N08D):
 //   demo_click            a click on a demo booking link
 //   phone_click           a tap on a phone number link (tel:)
+//   email_click           a tap on an email link (mailto:)
+//   whatsapp_click        a tap on a WhatsApp link (wa.me)
 //   onboarding_start      the onboarding page opens
 //   onboarding_complete   the onboarding form sends well
 //   form_submit           any form on the site sends (with the form id)
@@ -30,6 +32,20 @@
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function () {
       send('phone_click', {});
+    });
+  });
+
+  // Email taps: any mailto: link.
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      send('email_click', {});
+    });
+  });
+
+  // WhatsApp taps: any wa.me link (floating button and in-page links).
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      send('whatsapp_click', {});
     });
   });
 
