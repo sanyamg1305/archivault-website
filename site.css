@@ -83,3 +83,9 @@ footer{flex-direction:column;gap:12px;text-align:center;padding:24px 20px;}
 .crumbs{font-size:14px;gap:6px;}
 .nav-link{display:none;}
 }
+
+/* WhatsApp floating button */
+.wa-float{position:fixed;bottom:20px;right:20px;z-index:9999;background:#25D366;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18);}
+.wa-float:hover{background:#1ebe57;}
+/* Book a demo nav button */
+.nav-cta.demo{background:var(--blue,#2563eb);color:#fff;}
