@@ -150,7 +150,7 @@ nav.scrolled{background: rgba(250, 250, 248, 0.88);backdrop-filter: blur(12px);b
 .hero-kicker{display: inline-flex;align-items: center;gap: 8px;font-size:14px;font-weight: 500;letter-spacing:0.01em;text-transform:none;color: var(--blue);margin-bottom: 28px;}
 .hero-kicker::before{content: '';display: block;width: 28px;height: 1.5px;background: var(--blue);transform-origin: left;animation: lineGrow 0.7s 0.6s ease both;}
 @keyframes lineGrow{from { transform: scaleX(0); } to { transform: scaleX(1); }}
-h1.hero-title{font-family: var(--serif);font-size:clamp(32px,4.2vw,48px);line-height: 1.08;color: var(--ink);max-width: 780px;margin-bottom: 10px;}
+h1.hero-title{font-family: var(--serif);font-size:clamp(36px,4.6vw,56px);line-height: 1.06;color: var(--ink);max-width: 780px;margin-bottom: 12px;letter-spacing:-0.015em;}
 h1.hero-title em{font-style: italic;color: var(--blue);position: relative;}
 /* underline shimmer on title em */ h1.hero-title em::after{content: '';position: absolute;left: 0;bottom: -3px;right: 0;height: 2px;background: linear-gradient(90deg, var(--blue) 0%, #6FA3FF 50%, var(--blue) 100%);background-size: 200% 100%;border-radius: 2px;animation: shimmer 3s 1.5s linear infinite;}
 @keyframes shimmer{0% { background-position: 200% 0; } 100% { background-position: -200% 0; }}
@@ -847,7 +847,7 @@ footer span:last-child{flex-direction: column;gap: 10px;}
     <a href="https://calendar.app.google/YYfKLqwQS4JDQmht6" class="btn-primary fade-up" target="_blank" rel="noopener" style="transition-delay:.2s;padding:16px 40px">
       Request a demo →
     </a>
-    <p class="proof-line fade-up" style="transition-delay:.28s">Used by [placeholder firm name] to cut approval time. placeholder, replace before launch.</p>
+    <p class="proof-line fade-up" style="transition-delay:.28s">&ldquo;Before Archivault, every client called me twice a week for updates. Now they check on their own and feel calm.&rdquo; &mdash; Rahul K., Principal Architect, Pune</p>
   </div>
 </div>
 
@@ -978,7 +978,7 @@ function updatePendingCount() {
 <style>
 .card, .pricing-card, .blog-card, .contact-card, .feature-block, .testimonial-card, .cta-block, .os-preview{overflow:hidden;}
 .card, .pricing-card, .blog-card, .contact-card, .feature-block, .testimonial-card, .related-card{transition:border-color .18s ease,background-color .18s ease;}
-.card:hover, .pricing-card:hover, .blog-card:hover, .contact-card:hover, .feature-block:hover, .testimonial-card:hover, .related-card:hover{transform:none!important;box-shadow:none!important;border-color:#b9c4d8!important;}
+.card:hover, .pricing-card:hover, .blog-card:hover, .contact-card:hover, .feature-block:hover, .testimonial-card:hover, .related-card:hover{border-color:#b9c4d8;}
 /* product demo: compact type, it is a picture of the app */ .pd-frame{font-size:12px;}
 .pd-frame .pd-tab,.pd-frame .pd-sidebar-item,.pd-frame .pd-sidebar-label,.pd-frame .pd-approval-title,.pd-frame .pd-approval-meta,.pd-frame .pd-item-name,.pd-frame .pd-item-sub,.pd-frame .pd-doc-name,.pd-frame .pd-doc-meta,.pd-frame .pd-doc-section-label,.pd-frame .pd-status-pill,.pd-frame .pd-badge,.pd-frame .pd-tl-item,.pd-frame .pd-card-label{font-size:12px;}
 .pd-frame .pd-main-title{font-size:14px;}
@@ -1010,5 +1010,6 @@ function updatePendingCount() {
 <script src="/tracking.js" defer></script>
 <a href="https://wa.me/919082525482?text=Hi%2C%20I%20want%20to%20see%20a%20demo%20of%20Archivault." class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 
+<div class="mobile-cta-bar"><a href="https://calendar.app.google/YYfKLqwQS4JDQmht6" target="_blank" rel="noopener">Book a demo</a></div>
 </body>
 </html>
