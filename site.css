@@ -105,9 +105,9 @@ h1,h2,h3{letter-spacing:-0.015em;}
 /* buttons: subtle depth + lift */
 .btn-primary,.nav-cta,.btn-cta,.btn-pricing.primary{box-shadow:0 2px 6px rgba(47,91,255,0.22);transition:transform .18s ease,box-shadow .18s ease;}
 .btn-primary:hover,.nav-cta:hover,.btn-cta:hover,.btn-pricing.primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(47,91,255,0.28);}
-/* inputs: focus ring */
-input,textarea,select{border-radius:8px;border:1px solid var(--dim);transition:border-color .18s ease,box-shadow .18s ease;}
-input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,91,255,0.12);outline:none;}
+/* inputs: focus ring (text-like only; onboarding uses .form-input) */
+input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),textarea,select{border-radius:8px;border:1px solid var(--dim);transition:border-color .18s ease,box-shadow .18s ease;}
+input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,91,255,0.12);outline:none;}
 /* nav */
 nav{box-shadow:0 1px 0 rgba(15,15,16,0.05);}
 /* WhatsApp float */

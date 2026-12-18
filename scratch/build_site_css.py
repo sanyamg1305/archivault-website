@@ -168,7 +168,36 @@ def main(report=False):
            "   Built by scratch/build_site_css.py - do not edit by hand. */", ""]
     for chain, groups in by_chain.items():
         out.append(rebuild(chain, groups) + "\n")
-    css_out = "\n".join(out)
+    # Append a hand-maintained polish block so it survives rebuilds.
+    polish = '''\n/* ── DESIGN POLISH (simplified) ─────────────────────── */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
+h1,h2,h3{letter-spacing:-0.015em;}
+/* cards: subtle depth + hover lift */
+.card,.pricing-card,.c-card,.blog-card,.contact-card,.result-card,.testimonial-card,.related-card{box-shadow:0 1px 3px rgba(15,15,16,0.06),0 6px 16px rgba(15,15,16,0.05);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.card:hover,.pricing-card:hover,.c-card:hover,.blog-card:hover,.contact-card:hover,.result-card:hover,.testimonial-card:hover,.related-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(15,15,16,0.08),0 12px 28px rgba(15,15,16,0.08);}
+/* buttons: subtle depth + lift */
+.btn-primary,.nav-cta,.btn-cta,.btn-pricing.primary{box-shadow:0 2px 6px rgba(47,91,255,0.22);transition:transform .18s ease,box-shadow .18s ease;}
+.btn-primary:hover,.nav-cta:hover,.btn-cta:hover,.btn-pricing.primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(47,91,255,0.28);}
+/* inputs: focus ring (text-like only; onboarding uses .form-input) */
+input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),textarea,select{border-radius:8px;border:1px solid var(--dim);transition:border-color .18s ease,box-shadow .18s ease;}
+input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,91,255,0.12);outline:none;}
+/* nav */
+nav{box-shadow:0 1px 0 rgba(15,15,16,0.05);}
+/* WhatsApp float */
+.wa-float{position:fixed;bottom:20px;right:20px;z-index:9999;background:#25D366;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18);min-height:44px;display:inline-flex;align-items:center;gap:6px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;}
+.wa-float:hover{background:#1ebe57;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.22);}
+.wa-float:active{transform:translateY(0);}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 12px rgba(0,0,0,.18);}50%{box-shadow:0 4px 12px rgba(0,0,0,.18),0 0 0 8px rgba(37,211,102,.18);}}
+.wa-float{animation:waPulse 2.4s ease-in-out 3;}
+@media(max-width:768px){.wa-float{bottom:72px;right:16px;padding:10px 14px;font-size:14px;}}
+/* Mobile sticky demo bar */
+.mobile-cta-bar{display:none;}
+@media(max-width:768px){.mobile-cta-bar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:9998;background:#fff;border-top:1px solid var(--dim);padding:10px 16px;box-shadow:0 -2px 12px rgba(0,0,0,.06);}.mobile-cta-bar a{display:block;text-align:center;background:var(--blue);color:#fff;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;}}
+/* focus rings */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px;}
+:focus:not(:focus-visible){outline:none;}
+'''
+    css_out = "\n".join(out) + polish
     kb = len(css_out.encode()) / 1024
     print(f"  {len(shared)} shared rules, {len(by_chain)} media blocks, site.css {kb:.0f} KB")
     if report:
